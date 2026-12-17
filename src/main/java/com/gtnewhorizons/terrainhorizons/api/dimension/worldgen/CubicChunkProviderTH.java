@@ -163,123 +163,6 @@ public class CubicChunkProviderTH implements IWorldGenerator, THPlanetGenerator 
     }
 
     /**
-     * Generates a mantle layer with floor and ceiling
-     *
-     * @param cubeX         x coordinate of the currently generating cube
-     * @param cubeY         y coordinate of the currently generating cube
-     * @param cubeZ         z coordinate of the currently generating cube
-     * @param ebs           Block storage for efficient block placement
-     * @param ceilingOffset Upper limit height of the ceiling
-     * @param floorOffset   Lower limit height of the floor
-     * @param upperMantle   Whether it is the upper mantle layer
-     */
-    private void generateMantle(int cubeX, int cubeY, int cubeZ, ExtendedBlockStorage ebs, int ceilingOffset,
-        int floorOffset, boolean upperMantle) {
-        ImmutableBlockMeta block;
-        TerrainConfiguration ceiling;
-        TerrainConfiguration floor;
-
-        // Fetch mantle rules
-        MantleRules mantleRules;
-        if (upperMantle) {
-            mantleRules = dimension.upperMantleRules();
-        } else {
-            mantleRules = dimension.lowerMantleRules();
-        }
-        if (mantleRules == null) {
-            return;
-        }
-
-        // Set important values for mantle generation
-        block = mantleRules.fillerBlock;
-        ceiling = mantleRules.getCeiling();
-        floor = mantleRules.getFloor();
-        double[] ceilingHeightmap;
-        double[] floorHeightmap;
-        MantleCacheData mantleCacheData;
-        if (upperMantle) {
-            mantleCacheData = upperMantleCache.getLocalData(cubeX, cubeZ, ceiling, floor);
-        } else {
-            mantleCacheData = lowerMantleCache.getLocalData(cubeX, cubeZ, ceiling, floor);
-        }
-        ceilingHeightmap = mantleCacheData.ceilingHeightmap();
-        floorHeightmap = mantleCacheData.floorHeightmap();
-
-        // Assign floor and ceiling caves for connecting different layers
-        CaveShape ceilingCaves;
-        CaveShape floorCaves;
-        if (upperMantle) {
-            ceilingCaves = dimension.upperIntermediaryCaves();
-            floorCaves = dimension.lowerIntermediaryCaves();
-        } else {
-            ceilingCaves = dimension.lowerIntermediaryCaves();
-            floorCaves = null;
-        }
-
-        // Prepare ceiling caves
-        if (ceilingCaves != null) {
-            if (!ceilingCaves.preparedCaveShape()) {
-                ceilingCaves.prepareCaveShape(rand);
-            }
-            if (!ceilingCaves.preparedCaveCache(cubeX, cubeZ)) {
-                ceilingCaves.prepareCaveCache(cubeX, cubeZ);
-            }
-        }
-
-        // Prepare floor caves
-        if (floorCaves != null) {
-            if (!floorCaves.preparedCaveShape()) {
-                floorCaves.prepareCaveShape(rand);
-            }
-            if (!floorCaves.preparedCaveCache(cubeX, cubeZ)) {
-                floorCaves.prepareCaveCache(cubeX, cubeZ);
-            }
-        }
-
-        // Set cave height coordinates
-        int ceilingCaveTop = upperMantle ? UPPER_INTERMEDIARY_CAVES_TOP : LOWER_INTERMEDIARY_CAVES_TOP;
-        int ceilingCaveBottom = upperMantle ? UPPER_INTERMEDIARY_CAVES_BOTTOM : LOWER_INTERMEDIARY_CAVES_BOTTOM;
-        int floorCaveTop = upperMantle ? LOWER_INTERMEDIARY_CAVES_TOP : Integer.MAX_VALUE;
-        int floorCaveBottom = upperMantle ? LOWER_INTERMEDIARY_CAVES_BOTTOM : Integer.MIN_VALUE;
-
-        // Process cave data and generate
-        boolean isCave = false;
-        for (int localX = 0; localX < CHUNK_WIDTH; localX++) {
-            for (int localZ = 0; localZ < CHUNK_WIDTH; localZ++) {
-                double ceilingHeight = -ceilingHeightmap[localX + (localZ << 4)] + ceilingOffset;
-                double floorHeight = floorHeightmap[localX + (localZ << 4)] + floorOffset;
-                int minY = cubeY << 4;
-                int maxY = minY + 16;
-                for (int y = minY; y < maxY; y++) {
-
-                    // Check if y overlaps with floor or ceiling terrain
-                    if ((y < floorHeight || y > ceilingHeight)) {
-
-                        // Handle ceiling caves
-                        if (ceilingCaves != null && y > ceilingCaveBottom) {
-                            isCave = ceilingCaves
-                                .isInCave(localX, y - ceilingCaveBottom, localZ, ceilingCaveTop - ceilingCaveBottom);
-                        }
-
-                        // Handle floor caves
-                        if (!isCave && floorCaves != null && y < floorCaveTop) {
-                            isCave = floorCaves
-                                .isInCave(localX, y - floorCaveBottom, localZ, floorCaveTop - floorCaveBottom);
-                        }
-
-                        // Place block or reset cave status if current block is in a cave
-                        if (!isCave) {
-                            placeBlock(ebs, block, localX, y, localZ);
-                        } else {
-                            isCave = false;
-                        }
-                    }
-                }
-            }
-        }
-    }
-
-    /**
      * Handles terrain generation for y values greater than 0
      *
      * @param cubeX x coordinate of the currently generating cube
@@ -396,9 +279,9 @@ public class CubicChunkProviderTH implements IWorldGenerator, THPlanetGenerator 
                             boolean isCrack = oceanDepth >= 2 && palette.hasCracks()
                                 && topTwoLayers
                                 && isCrackBlock(
-                                    palette.getOceanCrackThickness(),
-                                    cubeX * CHUNK_WIDTH + localX,
-                                    cubeZ * CHUNK_WIDTH + localZ);
+                                palette.getOceanCrackThickness(),
+                                cubeX * CHUNK_WIDTH + localX,
+                                cubeZ * CHUNK_WIDTH + localZ);
 
                             if (isCrack) {
                                 // The top layer should always be air and the lower blocks should be the crack blocks
@@ -431,6 +314,123 @@ public class CubicChunkProviderTH implements IWorldGenerator, THPlanetGenerator 
                     }
 
                     placeBlock(ebs, block, localX, y, localZ);
+                }
+            }
+        }
+    }
+
+    /**
+     * Generates a mantle layer with floor and ceiling
+     *
+     * @param cubeX         x coordinate of the currently generating cube
+     * @param cubeY         y coordinate of the currently generating cube
+     * @param cubeZ         z coordinate of the currently generating cube
+     * @param ebs           Block storage for efficient block placement
+     * @param ceilingOffset Upper limit height of the ceiling
+     * @param floorOffset   Lower limit height of the floor
+     * @param upperMantle   Whether it is the upper mantle layer
+     */
+    private void generateMantle(int cubeX, int cubeY, int cubeZ, ExtendedBlockStorage ebs, int ceilingOffset,
+        int floorOffset, boolean upperMantle) {
+        ImmutableBlockMeta block;
+        TerrainConfiguration ceiling;
+        TerrainConfiguration floor;
+
+        // Fetch mantle rules
+        MantleRules mantleRules;
+        if (upperMantle) {
+            mantleRules = dimension.upperMantleRules();
+        } else {
+            mantleRules = dimension.lowerMantleRules();
+        }
+        if (mantleRules == null) {
+            return;
+        }
+
+        // Set important values for mantle generation
+        block = mantleRules.fillerBlock;
+        ceiling = mantleRules.getCeiling();
+        floor = mantleRules.getFloor();
+        double[] ceilingHeightmap;
+        double[] floorHeightmap;
+        MantleCacheData mantleCacheData;
+        if (upperMantle) {
+            mantleCacheData = upperMantleCache.getLocalData(cubeX, cubeZ, ceiling, floor);
+        } else {
+            mantleCacheData = lowerMantleCache.getLocalData(cubeX, cubeZ, ceiling, floor);
+        }
+        ceilingHeightmap = mantleCacheData.ceilingHeightmap();
+        floorHeightmap = mantleCacheData.floorHeightmap();
+
+        // Assign floor and ceiling caves for connecting different layers
+        CaveShape ceilingCaves;
+        CaveShape floorCaves;
+        if (upperMantle) {
+            ceilingCaves = dimension.upperIntermediaryCaves();
+            floorCaves = dimension.lowerIntermediaryCaves();
+        } else {
+            ceilingCaves = dimension.lowerIntermediaryCaves();
+            floorCaves = null;
+        }
+
+        // Prepare ceiling caves
+        if (ceilingCaves != null) {
+            if (!ceilingCaves.preparedCaveShape()) {
+                ceilingCaves.prepareCaveShape(rand);
+            }
+            if (!ceilingCaves.preparedCaveCache(cubeX, cubeZ)) {
+                ceilingCaves.prepareCaveCache(cubeX, cubeZ);
+            }
+        }
+
+        // Prepare floor caves
+        if (floorCaves != null) {
+            if (!floorCaves.preparedCaveShape()) {
+                floorCaves.prepareCaveShape(rand);
+            }
+            if (!floorCaves.preparedCaveCache(cubeX, cubeZ)) {
+                floorCaves.prepareCaveCache(cubeX, cubeZ);
+            }
+        }
+
+        // Set cave height coordinates
+        int ceilingCaveTop = upperMantle ? UPPER_INTERMEDIARY_CAVES_TOP : LOWER_INTERMEDIARY_CAVES_TOP;
+        int ceilingCaveBottom = upperMantle ? UPPER_INTERMEDIARY_CAVES_BOTTOM : LOWER_INTERMEDIARY_CAVES_BOTTOM;
+        int floorCaveTop = upperMantle ? LOWER_INTERMEDIARY_CAVES_TOP : Integer.MAX_VALUE;
+        int floorCaveBottom = upperMantle ? LOWER_INTERMEDIARY_CAVES_BOTTOM : Integer.MIN_VALUE;
+
+        // Process cave data and generate
+        boolean isCave = false;
+        for (int localX = 0; localX < CHUNK_WIDTH; localX++) {
+            for (int localZ = 0; localZ < CHUNK_WIDTH; localZ++) {
+                double ceilingHeight = -ceilingHeightmap[localX + (localZ << 4)] + ceilingOffset;
+                double floorHeight = floorHeightmap[localX + (localZ << 4)] + floorOffset;
+                int minY = cubeY << 4;
+                int maxY = minY + 16;
+                for (int y = minY; y < maxY; y++) {
+
+                    // Check if y overlaps with floor or ceiling terrain
+                    if ((y < floorHeight || y > ceilingHeight)) {
+
+                        // Handle ceiling caves
+                        if (ceilingCaves != null && y > ceilingCaveBottom) {
+                            isCave = ceilingCaves
+                                .isInCave(localX, y - ceilingCaveBottom, localZ, ceilingCaveTop - ceilingCaveBottom);
+                        }
+
+                        // Handle floor caves
+                        if (!isCave && floorCaves != null && y < floorCaveTop) {
+                            isCave = floorCaves
+                                .isInCave(localX, y - floorCaveBottom, localZ, floorCaveTop - floorCaveBottom);
+                        }
+
+                        // Place block or reset cave status if current block is in a cave
+                        if (!isCave) {
+                            placeBlock(ebs, block, localX, y, localZ);
+                        } else {
+                            isCave = false;
+                        }
+                    }
                 }
             }
         }
