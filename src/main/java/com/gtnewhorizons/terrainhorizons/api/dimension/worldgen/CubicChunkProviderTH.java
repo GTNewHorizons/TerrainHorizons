@@ -174,13 +174,13 @@ public class CubicChunkProviderTH implements IWorldGenerator, THPlanetGenerator 
     private void generateCrust(int cubeX, int cubeY, int cubeZ, HeightOracle.ChunkData data, ExtendedBlockStorage ebs) {
         CaveShape crustCaves = null;
         Terrain3D terrain3d = null;
-        CaveShape intermediateCaves = dimension.upperIntermediaryCaves();
-        if (intermediateCaves != null) {
-            if (!intermediateCaves.preparedCaveShape()) {
-                intermediateCaves.prepareCaveShape(rand);
+        CaveShape intermediaryCaves = dimension.upperIntermediaryCaves();
+        if (intermediaryCaves != null) {
+            if (!intermediaryCaves.preparedCaveShape()) {
+                intermediaryCaves.prepareCaveShape(rand);
             }
-            if (!intermediateCaves.preparedCaveCache(cubeX, cubeZ)) {
-                intermediateCaves.prepareCaveCache(cubeX, cubeZ);
+            if (!intermediaryCaves.preparedCaveCache(cubeX, cubeZ)) {
+                intermediaryCaves.prepareCaveCache(cubeX, cubeZ);
             }
         }
 
@@ -190,7 +190,7 @@ public class CubicChunkProviderTH implements IWorldGenerator, THPlanetGenerator 
 
                 BiomeBlockPalette palette = DEFAULT_PALETTE;
 
-                // Check if the biome is a terrain horizons biome and specify additional biome content
+                // Check if the biome is a TerrainHorizons biome and specify additional biome content
                 if (localBiome instanceof BiomeGenTH thBiome) {
                     palette = thBiome;
                     Terrain3D biome3d = thBiome.getTerrain3d();
@@ -235,26 +235,26 @@ public class CubicChunkProviderTH implements IWorldGenerator, THPlanetGenerator 
 
                 for (int y = minY; y < maxY; y++) {
                     // True when voxel is terrain and can be carved (e.g. by caves)
-                    boolean isTerrain = true;
+                    boolean isSolidBlock = true;
 
                     ImmutableBlockMeta block;
 
                     // Handle 3D terrain block checks
                     if (terrain3d != null && y >= terrainHeight && y - terrainHeight < terrain3dHeight) {
                         if (!terrain3d.isSolid(localX, y - terrainHeight, localZ)) {
-                            isTerrain = false;
+                            isSolidBlock = false;
                         }
                     }
 
                     // Set block according to height
-                    if (isTerrain && y >= terrainHeight + terrain3dHeight - palette.getSurfaceThickness()) {
+                    if (isSolidBlock && y >= terrainHeight + terrain3dHeight - palette.getSurfaceThickness()) {
                         if (y >= terrainHeight + terrain3dHeight - 1) {
                             block = getSurfaceBlock(data, localX, localZ, y, palette);
                         } else {
                             block = getSoilBlock(data, localX, localZ, y, palette);
                         }
 
-                    } else if (isTerrain) {
+                    } else if (isSolidBlock) {
                         block = palette.getFillerBlocks()
                             .getStrataBlock(y);
                     } else {
@@ -267,9 +267,9 @@ public class CubicChunkProviderTH implements IWorldGenerator, THPlanetGenerator 
                     if (y < oceanHeight) {
                         if (y == terrainHeight - 1) { // Handle surface of the ocean
                             block = palette.getOceanSurface();
-                            isTerrain = false;
+                            isSolidBlock = false;
                         } else if (y > terrainHeight - 1) { // Handle ocean itself
-                            isTerrain = false;
+                            isSolidBlock = false;
 
                             int oceanDepth = oceanHeight - terrainHeight;
 
@@ -299,11 +299,11 @@ public class CubicChunkProviderTH implements IWorldGenerator, THPlanetGenerator 
 
                     // Handle cave generation
                     // Check for crust caves
-                    boolean isCave = crustCaves != null && isTerrain
+                    boolean isCave = crustCaves != null && isSolidBlock
                         && crustCaves.isInCave(localX, y, localZ, terrainHeight);
                     // Check for caves connecting to the upper mantle
-                    if (!isCave && intermediateCaves != null && y < UPPER_INTERMEDIARY_CAVES_TOP) {
-                        isCave = intermediateCaves.isInCave(
+                    if (!isCave && intermediaryCaves != null && y < UPPER_INTERMEDIARY_CAVES_TOP) {
+                        isCave = intermediaryCaves.isInCave(
                             localX,
                             y - UPPER_INTERMEDIARY_CAVES_BOTTOM,
                             localZ,
