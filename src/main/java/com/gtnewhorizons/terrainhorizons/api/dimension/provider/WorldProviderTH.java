@@ -92,6 +92,7 @@ public class WorldProviderTH extends WorldProvider implements ICubicWorldProvide
     public void setDimension(int dimensionId) {
         super.setDimension(dimensionId);
 
+        // Validate dimension config
         Consumer<WorldProviderBuilder> config = CONFIGS.get(dimensionId);
         if (config == null) {
             throw new IllegalStateException("No world provider configuration registered for dimension " + dimensionId);
@@ -99,7 +100,6 @@ public class WorldProviderTH extends WorldProvider implements ICubicWorldProvide
 
         WorldProviderBuilder builder = WorldProviderBuilder.configure(this);
         config.accept(builder);
-        builder.build();
     }
 
     /**

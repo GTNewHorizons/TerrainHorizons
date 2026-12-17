@@ -132,18 +132,6 @@ public class WorldProviderBuilder {
     }
 
     /**
-     * Sets the name of the world provider given a planet ENUM
-     *
-     * @param planet The ENUM of the planet
-     * @return Configured builder
-     */
-    public WorldProviderBuilder name(DimensionTH planet) {
-        provider.name = planet.name();
-        provider.dimension = planet;
-        return this;
-    }
-
-    /**
      * Sets the sky color for the provider (RGB format)
      *
      * @param r The amount of red
@@ -322,7 +310,9 @@ public class WorldProviderBuilder {
     /**
      * Builds the provider by transferring biomes and applying all needed flags
      */
-    public void build() {
+    public void build(DimensionTH dimensionData) {
+        provider.name = dimensionData.name();
+        provider.dimension = dimensionData;
         provider.applyFlags();
         provider.transferBiomes();
     }
