@@ -8,7 +8,6 @@ import com.gtnewhorizons.terrainhorizons.api.dimension.provider.WorldProviderBui
 import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.BasicTerrain;
 import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.BiomeMatrixGenerator;
 import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.TerrainConfiguration;
-import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.TerrainPreset;
 import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.modifier.TerrainModifier;
 import net.minecraft.init.Blocks;
 import net.minecraft.world.biome.BiomeGenBase;
@@ -17,12 +16,12 @@ public class Testia {
     private Testia() {}
 
     /**
-     * Configures the world provider to add the correct biomes and settings
+     * Configures the world provider to add the correct geologic regions and settings
      *
      * @param builder The world provider builder being configured
      */
     public static void configureWorldProvider(WorldProviderBuilder builder) {
-        BiomeGenBase border = createLavaOceanBiome(
+        BiomeGenBase border = createLavaGeoRegion(
             "Testia Lava Ocean Edge",
             TerrainConfiguration.builder()
                 .feature(BasicTerrain.MOUNTAIN_RANGES)
@@ -30,7 +29,7 @@ public class Testia {
                 .height(32)
                 .endFeature()
                 .build());
-        BiomeGenBase volcanoes = createLavaOceanBiome(
+        BiomeGenBase volcanoes = createLavaGeoRegion(
             "Testia Volcanoes",
             TerrainConfiguration.builder()
                 .feature(BasicTerrain.BASE_HEIGHT)
@@ -55,7 +54,7 @@ public class Testia {
                     TerrainModifier.WEIRDNESS.maximum)
                 .endFeature()
                 .build());
-        BiomeGenBase highlands = createLandBiome(
+        BiomeGenBase highlands = createLandGeoRegion(
             "Testia Highlands",
             TerrainConfiguration.builder()
                 .feature(BasicTerrain.BASE_HEIGHT)
@@ -94,7 +93,7 @@ public class Testia {
                     TerrainModifier.WEIRDNESS.maximum)
                 .endFeature()
                 .build());
-        BiomeGenBase lowlands = createLandBiome(
+        BiomeGenBase lowlands = createLandGeoRegion(
             "Testia Lowlands",
             TerrainConfiguration.builder()
                 .feature(BasicTerrain.BASE_HEIGHT)
@@ -150,7 +149,7 @@ public class Testia {
      *
      * @return The BiomeGenBase used to generated biomes of that type
      */
-    protected static BiomeGenBase createLandBiome(String name, TerrainConfiguration terrainConfiguration) {
+    protected static BiomeGenBase createLandGeoRegion(String name, TerrainConfiguration terrainConfiguration) {
         BlockMeta andesite = new BlockMeta(Blocks.stone);
         BlockMeta anorthosite = new BlockMeta(Blocks.iron_ore);
         BlockMeta grass = new BlockMeta(Blocks.grass);
@@ -199,7 +198,7 @@ public class Testia {
             .build();
     }
 
-    protected static BiomeGenBase createLavaOceanBiome(String name, TerrainConfiguration terrainConfiguration) {
+    protected static BiomeGenBase createLavaGeoRegion(String name, TerrainConfiguration terrainConfiguration) {
         BlockMeta basalt = new BlockMeta(Blocks.obsidian);
         BlockMeta gabbro = new BlockMeta(Blocks.stone);
 
