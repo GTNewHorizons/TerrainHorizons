@@ -6,7 +6,7 @@ import com.gtnewhorizons.terrainhorizons.api.dimension.biome.BiomeGenBuilder;
 import com.gtnewhorizons.terrainhorizons.api.dimension.biome.BiomeIdOffsetter;
 import com.gtnewhorizons.terrainhorizons.api.dimension.provider.WorldProviderBuilder;
 import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.BasicTerrain;
-import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.BiomeMatrixGenerator;
+import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.GeoRegionMatrixGenerator;
 import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.TerrainConfiguration;
 import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.modifier.TerrainModifier;
 import net.minecraft.init.Blocks;
@@ -132,9 +132,9 @@ public class Testia {
             .fog(0.4, 0.4, 0.4)
             .skyColor(0.3, 0.5, 0.5f)
             .avgGround(0)
-            // Biome matrix
-            .biomeMatrix(
-                new BiomeMatrixGenerator(new String[] { "LLLLLLLL", "LLLLLLLL", "LLHHHHHH", "LLHHHHHH", "LLHHHBHH", "LLHHBVBH", "LLHHHBHH", "LLHHHHHH" })
+            // Geologic Region matrix
+            .geoRegionMatrix(
+                new GeoRegionMatrixGenerator(new String[] { "LLLLLLLL", "LLLLLLLL", "LLHHHHHH", "LLHHHHHH", "LLHHHBHH", "LLHHBVBH", "LLHHHBHH", "LLHHHHHH" })
                     .addBiomeEntry('H', highlands)
                     .addBiomeEntry('B', border)
                     .addBiomeEntry('V', volcanoes)

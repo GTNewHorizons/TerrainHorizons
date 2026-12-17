@@ -7,7 +7,7 @@ import net.minecraft.world.biome.BiomeGenBase;
 /**
  * Creates a biome matrix using a character matrix like a shaped crafting recipe
  */
-public class BiomeMatrixGenerator {
+public class GeoRegionMatrixGenerator {
 
     private final String[] characterMatrix;
     private final HashMap<Character, BiomeGenBase> biomeEntries = new HashMap<>();
@@ -17,7 +17,7 @@ public class BiomeMatrixGenerator {
      *
      * @param characterMatrix Character matrix to parse into biomes
      */
-    public BiomeMatrixGenerator(String[] characterMatrix) {
+    public GeoRegionMatrixGenerator(String[] characterMatrix) {
         this.characterMatrix = characterMatrix;
     }
 
@@ -28,7 +28,7 @@ public class BiomeMatrixGenerator {
      * @param biome Biome to be assigned
      * @return The object (this is a builder method)
      */
-    public BiomeMatrixGenerator addBiomeEntry(Character key, BiomeGenBase biome) {
+    public GeoRegionMatrixGenerator addBiomeEntry(Character key, BiomeGenBase biome) {
         biomeEntries.put(key, biome);
         return this;
     }

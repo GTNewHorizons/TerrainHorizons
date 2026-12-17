@@ -3,7 +3,7 @@ package com.gtnewhorizons.terrainhorizons.api.dimension.provider;
 import java.util.function.Supplier;
 
 import com.gtnewhorizons.terrainhorizons.api.dimension.DimensionTH;
-import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.BiomeMatrixGenerator;
+import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.GeoRegionMatrixGenerator;
 import net.minecraft.util.Vec3;
 import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraft.world.chunk.IChunkProvider;
@@ -104,8 +104,8 @@ public class WorldProviderBuilder {
         return this;
     }
 
-    public WorldProviderBuilder biomeMatrix(BiomeMatrixGenerator biomeMatrixGenerator) {
-        provider.addBiomeMatrix(biomeMatrixGenerator);
+    public WorldProviderBuilder geoRegionMatrix(GeoRegionMatrixGenerator geoRegionMatrixGenerator) {
+        provider.addBiomeMatrix(geoRegionMatrixGenerator);
         return this;
     }
 

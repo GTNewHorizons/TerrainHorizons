@@ -6,7 +6,7 @@ import java.util.function.Consumer;
 import java.util.function.Supplier;
 
 import com.gtnewhorizons.terrainhorizons.api.dimension.DimensionTH;
-import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.BiomeMatrixGenerator;
+import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.GeoRegionMatrixGenerator;
 import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.ChunkProviderTH;
 import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.CubicChunkProviderTH;
 import net.minecraft.entity.Entity;
@@ -160,8 +160,8 @@ public class WorldProviderTH extends WorldProvider implements ICubicWorldProvide
         biomes[x][z] = biome;
     }
 
-    public void addBiomeMatrix(BiomeMatrixGenerator biomeMatrixGenerator) {
-        biomes = biomeMatrixGenerator.createBiomeMatrix();
+    public void addBiomeMatrix(GeoRegionMatrixGenerator geoRegionMatrixGenerator) {
+        biomes = geoRegionMatrixGenerator.createBiomeMatrix();
     }
 
     /**
