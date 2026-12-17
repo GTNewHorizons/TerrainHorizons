@@ -141,8 +141,7 @@ public class Testia {
                     .addBiomeEntry('V', volcanoes)
                     .addBiomeEntry('L', lowlands))
             // Finish
-            .name(new DimensionTH(2, "Testia", "terrainhorizons.dimension.testia"))
-            .build();
+            .build(new DimensionTH(2, "Testia", "terrainhorizons.dimension.testia"));
     }
 
     /**
