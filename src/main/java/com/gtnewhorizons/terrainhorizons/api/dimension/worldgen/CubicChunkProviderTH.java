@@ -265,10 +265,10 @@ public class CubicChunkProviderTH implements IWorldGenerator, THPlanetGenerator 
 
                     // Handle ocean logic if necessary
                     if (y < oceanHeight) {
-                        if (y == terrainHeight - 1) { // Handle surface of the ocean
+                        if (y == terrainHeight) { // Handle surface of the ocean
                             block = palette.getOceanSurface();
                             isSolidBlock = false;
-                        } else if (y > terrainHeight - 1) { // Handle ocean itself
+                        } else if (y > terrainHeight) { // Handle ocean itself
                             isSolidBlock = false;
 
                             int oceanDepth = oceanHeight - terrainHeight;
