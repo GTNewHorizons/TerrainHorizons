@@ -176,10 +176,10 @@ public class CubicChunkProviderTH implements IWorldGenerator, THPlanetGenerator 
         Terrain3D terrain3d = null;
         CaveShape intermediaryCaves = dimension.upperIntermediaryCaves();
         if (intermediaryCaves != null) {
-            if (!intermediaryCaves.preparedCaveShape()) {
+            if (!intermediaryCaves.needsSetup()) {
                 intermediaryCaves.prepareCaveShape(rand);
             }
-            if (!intermediaryCaves.preparedCaveCache(cubeX, cubeZ)) {
+            if (!intermediaryCaves.needsCaching(cubeX, cubeZ)) {
                 intermediaryCaves.prepareCaveCache(cubeX, cubeZ);
             }
         }
@@ -208,10 +208,10 @@ public class CubicChunkProviderTH implements IWorldGenerator, THPlanetGenerator 
 
                 // Prepare cave generation if present
                 if (crustCaves != null) {
-                    if (!crustCaves.preparedCaveShape()) {
+                    if (!crustCaves.needsSetup()) {
                         crustCaves.prepareCaveShape(rand);
                     }
-                    if (!crustCaves.preparedCaveCache(cubeX, cubeZ)) {
+                    if (!crustCaves.needsCaching(cubeX, cubeZ)) {
                         crustCaves.prepareCaveCache(cubeX, cubeZ);
                     }
                 }
@@ -375,20 +375,20 @@ public class CubicChunkProviderTH implements IWorldGenerator, THPlanetGenerator 
 
         // Prepare ceiling caves
         if (ceilingCaves != null) {
-            if (!ceilingCaves.preparedCaveShape()) {
+            if (!ceilingCaves.needsSetup()) {
                 ceilingCaves.prepareCaveShape(rand);
             }
-            if (!ceilingCaves.preparedCaveCache(cubeX, cubeZ)) {
+            if (!ceilingCaves.needsCaching(cubeX, cubeZ)) {
                 ceilingCaves.prepareCaveCache(cubeX, cubeZ);
             }
         }
 
         // Prepare floor caves
         if (floorCaves != null) {
-            if (!floorCaves.preparedCaveShape()) {
+            if (!floorCaves.needsSetup()) {
                 floorCaves.prepareCaveShape(rand);
             }
-            if (!floorCaves.preparedCaveCache(cubeX, cubeZ)) {
+            if (!floorCaves.needsCaching(cubeX, cubeZ)) {
                 floorCaves.prepareCaveCache(cubeX, cubeZ);
             }
         }

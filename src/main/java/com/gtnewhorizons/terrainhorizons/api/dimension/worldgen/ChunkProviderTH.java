@@ -188,10 +188,10 @@ public class ChunkProviderTH implements IChunkProvider, THPlanetGenerator {
                 int terrainHeight = Math.max(1, (int) data.heightmap[localX + (localZ << 4)]);
 
                 if (caveShape != null) {
-                    if (!caveShape.preparedCaveShape()) {
+                    if (caveShape.needsSetup()) {
                         caveShape.prepareCaveShape(rand);
                     }
-                    if (!caveShape.preparedCaveCache(chunkX, chunkZ)) {
+                    if (caveShape.needsCaching(chunkX, chunkZ)) {
                         caveShape.prepareCaveCache(chunkX, chunkZ);
                     }
                 }
