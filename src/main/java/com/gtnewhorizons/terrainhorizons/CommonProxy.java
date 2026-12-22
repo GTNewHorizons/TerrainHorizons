@@ -1,6 +1,7 @@
 package com.gtnewhorizons.terrainhorizons;
 
 import com.gtnewhorizons.terrainhorizons.test.DimensionRegistry;
+
 import cpw.mods.fml.common.event.FMLInitializationEvent;
 import cpw.mods.fml.common.event.FMLPostInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;

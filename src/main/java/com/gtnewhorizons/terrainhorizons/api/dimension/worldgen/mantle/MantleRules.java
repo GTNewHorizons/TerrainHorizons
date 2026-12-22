@@ -1,8 +1,8 @@
 package com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.mantle;
 
 import com.gtnewhorizon.gtnhlib.util.data.BlockMeta;
-
 import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.TerrainConfiguration;
+
 import lombok.Getter;
 
 /**

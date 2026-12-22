@@ -1,5 +1,8 @@
 package com.gtnewhorizons.terrainhorizons.test;
 
+import net.minecraft.init.Blocks;
+import net.minecraft.world.biome.BiomeGenBase;
+
 import com.gtnewhorizon.gtnhlib.util.data.BlockMeta;
 import com.gtnewhorizons.terrainhorizons.api.dimension.DimensionTH;
 import com.gtnewhorizons.terrainhorizons.api.dimension.biome.BiomeGenBuilder;
@@ -8,12 +11,12 @@ import com.gtnewhorizons.terrainhorizons.api.dimension.provider.WorldProviderBui
 import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.BasicTerrain;
 import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.BiomeMatrixGenerator;
 import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.TerrainConfiguration;
-import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.TerrainPreset;
 import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.modifier.TerrainModifier;
-import net.minecraft.init.Blocks;
-import net.minecraft.world.biome.BiomeGenBase;
 
 public class Testia {
+
+    private static final int OCEAN_HEIGHT = 0;
+
     private Testia() {}
 
     /**
@@ -135,11 +138,12 @@ public class Testia {
             .avgGround(0)
             // Biome matrix
             .biomeMatrix(
-                new BiomeMatrixGenerator(new String[] { "LLLLLLLL", "LLLLLLLL", "LLHHHHHH", "LLHHHHHH", "LLHHHBHH", "LLHHBVBH", "LLHHHBHH", "LLHHHHHH" })
-                    .addBiomeEntry('H', highlands)
-                    .addBiomeEntry('B', border)
-                    .addBiomeEntry('V', volcanoes)
-                    .addBiomeEntry('L', lowlands))
+                new BiomeMatrixGenerator(
+                    new String[] { "LLLLLLLL", "LLLLLLLL", "LLHHHHHH", "LLHHHHHH", "LLHHHBHH", "LLHHBVBH", "LLHHHBHH",
+                        "LLHHHHHH" }).addBiomeEntry('H', highlands)
+                            .addBiomeEntry('B', border)
+                            .addBiomeEntry('V', volcanoes)
+                            .addBiomeEntry('L', lowlands))
             // Finish
             .build(new DimensionTH(2, "Testia", "terrainhorizons.dimension.testia"));
     }
@@ -193,7 +197,7 @@ public class Testia {
                 return andesite;
             })
             .terrain(terrainConfiguration)
-            .ocean(Blocks.water, Blocks.water, 0)
+            .ocean(Blocks.water, Blocks.water, OCEAN_HEIGHT)
             .surfaceThickness(4)
             .build();
     }
@@ -213,7 +217,7 @@ public class Testia {
                 return basalt;
             })
             .terrain(terrainConfiguration)
-            .ocean(Blocks.lava, basalt.getBlock(), 0)
+            .ocean(Blocks.lava, basalt.getBlock(), OCEAN_HEIGHT)
             .oceanCracks(0.3F, Blocks.air, 4)
             .surfaceThickness(4)
             .build();

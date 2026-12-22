@@ -1,7 +1,5 @@
 package com.gtnewhorizons.terrainhorizons;
 
-import cpw.mods.fml.common.network.NetworkRegistry;
-import cpw.mods.fml.common.network.simpleimpl.SimpleNetworkWrapper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -11,15 +9,24 @@ import cpw.mods.fml.common.event.FMLInitializationEvent;
 import cpw.mods.fml.common.event.FMLPostInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 import cpw.mods.fml.common.event.FMLServerStartingEvent;
+import cpw.mods.fml.common.network.NetworkRegistry;
+import cpw.mods.fml.common.network.simpleimpl.SimpleNetworkWrapper;
 
-@Mod(modid = TerrainHorizons.MODID, version = Tags.VERSION, name = "TerrainHorizons", acceptedMinecraftVersions = "[1.7.10]")
+@Mod(
+    modid = TerrainHorizons.MODID,
+    version = Tags.VERSION,
+    name = "TerrainHorizons",
+    acceptedMinecraftVersions = "[1.7.10]")
 public class TerrainHorizons {
 
     public static final String MODID = "terrainhorizons";
     public static final Logger LOG = LogManager.getLogger(MODID);
-    public static final SimpleNetworkWrapper TERRAIN_HORIZONS_NETWORK = NetworkRegistry.INSTANCE.newSimpleChannel(MODID);
+    public static final SimpleNetworkWrapper TERRAIN_HORIZONS_NETWORK = NetworkRegistry.INSTANCE
+        .newSimpleChannel(MODID);
 
-    @SidedProxy(clientSide = "com.gtnewhorizons.terrainhorizons.ClientProxy", serverSide = "com.gtnewhorizons.terrainhorizons.CommonProxy")
+    @SidedProxy(
+        clientSide = "com.gtnewhorizons.terrainhorizons.ClientProxy",
+        serverSide = "com.gtnewhorizons.terrainhorizons.CommonProxy")
     public static CommonProxy proxy;
 
     @Mod.EventHandler

@@ -15,11 +15,11 @@ public interface CaveShape {
     void prepareCaveShape(Random random);
 
     /**
-     * Checks if the cave shape is ready for use
+     * Checks if the cave shape needs to be set up
      *
-     * @return Status of readiness
+     * @return Status of setup necessity
      */
-    boolean preparedCaveShape();
+    boolean needsSetup();
 
     /**
      * Prepares a cache to prevent duplicate calculations
@@ -30,13 +30,13 @@ public interface CaveShape {
     void prepareCaveCache(int chunkX, int chunkZ);
 
     /**
-     * Checks if a cache is available for a given chunk
+     * Checks if a cache needs to be prepared for a given chunk
      *
      * @param chunkX x coordinate of the current chunk
      * @param chunkZ z coordinate of the current chunk
-     * @return Status of availability
+     * @return Status of need for preparation
      */
-    boolean preparedCaveCache(int chunkX, int chunkZ);
+    boolean needsCaching(int chunkX, int chunkZ);
 
     /**
      * Checks if a specific block is within a cave
