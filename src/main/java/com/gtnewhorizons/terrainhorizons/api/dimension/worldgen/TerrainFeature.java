@@ -10,7 +10,7 @@ import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.modifier.Terrain
  * Data record holding terrain features
  */
 public record TerrainFeature(TerrainPreset preset, double height, double width, Map<String, Object> customParams,
-                             ImmutableBlockMeta replacementBlock, TerrainModifierEntry modifierEntry) {
+    ImmutableBlockMeta replacementBlock, TerrainModifierEntry modifierEntry) {
 
     public TerrainFeature {
         customParams = Collections.unmodifiableMap(customParams);

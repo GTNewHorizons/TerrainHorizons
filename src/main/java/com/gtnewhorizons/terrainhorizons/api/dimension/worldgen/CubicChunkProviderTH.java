@@ -7,22 +7,6 @@ import java.util.Random;
 import javax.annotation.Nullable;
 import javax.annotation.ParametersAreNonnullByDefault;
 
-import com.gtnewhorizons.terrainhorizons.api.dimension.DimensionTH;
-import com.gtnewhorizons.terrainhorizons.api.dimension.biome.BiomeBlockPalette;
-import com.gtnewhorizons.terrainhorizons.api.dimension.biome.BiomeGenTH;
-import com.gtnewhorizons.terrainhorizons.api.dimension.biome.DefaultBlockPalette;
-import com.gtnewhorizons.terrainhorizons.api.dimension.cave.CaveShape;
-import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.details.Terrain3D;
-import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.feature.SurfaceFeature;
-import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.feature.UndergroundFeature;
-import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.mantle.MantleCache;
-import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.mantle.MantleCacheData;
-import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.mantle.MantleRules;
-import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.modifier.ModifierHandler;
-import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.noise.NoiseSampler;
-import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.noise.NormalizedSampler;
-import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.noise.OctavesSampler;
-import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.noise.ScaledSampler;
 import net.minecraft.block.Block;
 import net.minecraft.entity.EnumCreatureType;
 import net.minecraft.init.Blocks;
@@ -47,6 +31,22 @@ import com.cardinalstar.cubicchunks.world.cube.Cube;
 import com.gtnewhorizon.gtnhlib.util.StdLCG;
 import com.gtnewhorizon.gtnhlib.util.data.BlockMeta;
 import com.gtnewhorizon.gtnhlib.util.data.ImmutableBlockMeta;
+import com.gtnewhorizons.terrainhorizons.api.dimension.DimensionTH;
+import com.gtnewhorizons.terrainhorizons.api.dimension.biome.BiomeBlockPalette;
+import com.gtnewhorizons.terrainhorizons.api.dimension.biome.BiomeGenTH;
+import com.gtnewhorizons.terrainhorizons.api.dimension.biome.DefaultBlockPalette;
+import com.gtnewhorizons.terrainhorizons.api.dimension.cave.CaveShape;
+import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.details.Terrain3D;
+import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.feature.SurfaceFeature;
+import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.feature.UndergroundFeature;
+import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.mantle.MantleCache;
+import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.mantle.MantleCacheData;
+import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.mantle.MantleRules;
+import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.modifier.ModifierHandler;
+import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.noise.NoiseSampler;
+import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.noise.NormalizedSampler;
+import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.noise.OctavesSampler;
+import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.noise.ScaledSampler;
 
 import lombok.Getter;
 
@@ -279,9 +279,9 @@ public class CubicChunkProviderTH implements IWorldGenerator, THPlanetGenerator 
                             boolean isCrack = oceanDepth >= 2 && palette.hasCracks()
                                 && topTwoLayers
                                 && isCrackBlock(
-                                palette.getOceanCrackThickness(),
-                                cubeX * CHUNK_WIDTH + localX,
-                                cubeZ * CHUNK_WIDTH + localZ);
+                                    palette.getOceanCrackThickness(),
+                                    cubeX * CHUNK_WIDTH + localX,
+                                    cubeZ * CHUNK_WIDTH + localZ);
 
                             if (isCrack) {
                                 // The top layer should always be air and the lower blocks should be the crack blocks
@@ -454,7 +454,8 @@ public class CubicChunkProviderTH implements IWorldGenerator, THPlanetGenerator 
         if (replacementBlock != null) {
             block = replacementBlock;
         } else {
-            block = palette.getTopBlocks().getStrataBlock(y);
+            block = palette.getTopBlocks()
+                .getStrataBlock(y);
         }
         return block;
     }
@@ -470,14 +471,15 @@ public class CubicChunkProviderTH implements IWorldGenerator, THPlanetGenerator 
      * @return Surface block
      */
     private static ImmutableBlockMeta getSoilBlock(HeightOracle.ChunkData data, int localX, int localZ, int y,
-                                                      BiomeBlockPalette palette) {
+        BiomeBlockPalette palette) {
         ImmutableBlockMeta block;
         ImmutableBlockMeta replacementBlock = data.surfaceBlocks[localX + (localZ << 4)];
 
         if (replacementBlock != null) {
             block = replacementBlock;
         } else {
-            block = palette.getSoilBlocks().getStrataBlock(y);
+            block = palette.getSoilBlocks()
+                .getStrataBlock(y);
         }
         return block;
     }
@@ -574,8 +576,7 @@ public class CubicChunkProviderTH implements IWorldGenerator, THPlanetGenerator 
         }
     }
 
-    private void populateCubes(ICubeLoader loader, @Nullable BiomeGenTH biome, Box cubesToPopulate,
-                               int surfaceMaxY) {
+    private void populateCubes(ICubeLoader loader, @Nullable BiomeGenTH biome, Box cubesToPopulate, int surfaceMaxY) {
         for (var pos : cubesToPopulate) {
             if (pos.y() <= surfaceMaxY && biome != null) {
                 // Generate underground features

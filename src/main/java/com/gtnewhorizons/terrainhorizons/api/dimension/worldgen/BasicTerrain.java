@@ -7,10 +7,10 @@ import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.terrain.SandDune
 import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.terrain.ShieldVolcanoes;
 
 public class BasicTerrain {
-    public static final TerrainPreset
-            BASE_HEIGHT = new BaseHeight(TerrainPreset.Scale.MACRO),
-            CANYONS = new Canyons(TerrainPreset.Scale.MACRO),
-            MOUNTAIN_RANGES = new MountainRanges(TerrainPreset.Scale.MACRO),
-            SAND_DUNES = new SandDunes(TerrainPreset.Scale.MACRO),
-            SHIELD_VOLCANOES = new ShieldVolcanoes(TerrainPreset.Scale.MACRO);
+
+    public static final TerrainPreset BASE_HEIGHT = new BaseHeight(TerrainPreset.Scale.MACRO),
+        CANYONS = new Canyons(TerrainPreset.Scale.MACRO),
+        MOUNTAIN_RANGES = new MountainRanges(TerrainPreset.Scale.MACRO),
+        SAND_DUNES = new SandDunes(TerrainPreset.Scale.MACRO),
+        SHIELD_VOLCANOES = new ShieldVolcanoes(TerrainPreset.Scale.MACRO);
 }

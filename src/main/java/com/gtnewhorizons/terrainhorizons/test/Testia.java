@@ -1,5 +1,8 @@
 package com.gtnewhorizons.terrainhorizons.test;
 
+import net.minecraft.init.Blocks;
+import net.minecraft.world.biome.BiomeGenBase;
+
 import com.gtnewhorizon.gtnhlib.util.data.BlockMeta;
 import com.gtnewhorizons.terrainhorizons.api.dimension.DimensionTH;
 import com.gtnewhorizons.terrainhorizons.api.dimension.biome.BiomeGenBuilder;
@@ -9,10 +12,9 @@ import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.BasicTerrain;
 import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.BiomeMatrixGenerator;
 import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.TerrainConfiguration;
 import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.modifier.TerrainModifier;
-import net.minecraft.init.Blocks;
-import net.minecraft.world.biome.BiomeGenBase;
 
 public class Testia {
+
     private static final int OCEAN_HEIGHT = 0;
 
     private Testia() {}
@@ -136,11 +138,12 @@ public class Testia {
             .avgGround(0)
             // Biome matrix
             .biomeMatrix(
-                new BiomeMatrixGenerator(new String[] { "LLLLLLLL", "LLLLLLLL", "LLHHHHHH", "LLHHHHHH", "LLHHHBHH", "LLHHBVBH", "LLHHHBHH", "LLHHHHHH" })
-                    .addBiomeEntry('H', highlands)
-                    .addBiomeEntry('B', border)
-                    .addBiomeEntry('V', volcanoes)
-                    .addBiomeEntry('L', lowlands))
+                new BiomeMatrixGenerator(
+                    new String[] { "LLLLLLLL", "LLLLLLLL", "LLHHHHHH", "LLHHHHHH", "LLHHHBHH", "LLHHBVBH", "LLHHHBHH",
+                        "LLHHHHHH" }).addBiomeEntry('H', highlands)
+                            .addBiomeEntry('B', border)
+                            .addBiomeEntry('V', volcanoes)
+                            .addBiomeEntry('L', lowlands))
             // Finish
             .build(new DimensionTH(2, "Testia", "terrainhorizons.dimension.testia"));
     }

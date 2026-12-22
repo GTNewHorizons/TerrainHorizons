@@ -2,6 +2,8 @@ package com.gtnewhorizons.terrainhorizons.api.dimension.biome;
 
 import java.util.List;
 
+import net.minecraft.world.biome.BiomeGenBase;
+
 import com.gtnewhorizon.gtnhlib.util.data.ImmutableBlockMeta;
 import com.gtnewhorizons.terrainhorizons.api.dimension.cave.CaveShape;
 import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.StratificationFunction;
@@ -9,7 +11,6 @@ import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.TerrainConfigura
 import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.details.Terrain3D;
 import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.feature.SurfaceFeature;
 import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.feature.UndergroundFeature;
-import net.minecraft.world.biome.BiomeGenBase;
 
 import lombok.Getter;
 
@@ -73,6 +74,7 @@ public class BiomeGenTH extends BiomeGenBase implements BiomeBlockPalette {
 
         // Set terrain if there is one, if not build a default
         this.terrain = b.terrain != null ? b.terrain
-            : TerrainConfiguration.builder().build();
+            : TerrainConfiguration.builder()
+                .build();
     }
 }

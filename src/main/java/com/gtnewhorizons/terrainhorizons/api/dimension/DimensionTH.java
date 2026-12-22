@@ -7,8 +7,7 @@ import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.mantle.MantleRul
  * Holds data for a given dimension
  */
 public record DimensionTH(int id, String name, String translationKey, MantleRules upperMantleRules,
-                          MantleRules lowerMantleRules, CaveShape upperIntermediaryCaves,
-                          CaveShape lowerIntermediaryCaves) {
+    MantleRules lowerMantleRules, CaveShape upperIntermediaryCaves, CaveShape lowerIntermediaryCaves) {
 
     public DimensionTH(int id, String name, String translationKey) {
         this(id, name, translationKey, null, null, null, null);

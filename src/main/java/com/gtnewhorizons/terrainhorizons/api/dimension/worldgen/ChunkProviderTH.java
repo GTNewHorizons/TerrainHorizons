@@ -4,18 +4,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
-import com.gtnewhorizons.terrainhorizons.api.dimension.DimensionTH;
-import com.gtnewhorizons.terrainhorizons.api.dimension.biome.BiomeBlockPalette;
-import com.gtnewhorizons.terrainhorizons.api.dimension.biome.BiomeGenTH;
-import com.gtnewhorizons.terrainhorizons.api.dimension.biome.DefaultBlockPalette;
-import com.gtnewhorizons.terrainhorizons.api.dimension.cave.CaveShape;
-import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.feature.SurfaceFeature;
-import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.feature.UndergroundFeature;
-import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.modifier.ModifierHandler;
-import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.noise.NoiseSampler;
-import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.noise.NormalizedSampler;
-import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.noise.OctavesSampler;
-import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.noise.ScaledSampler;
 import net.minecraft.block.Block;
 import net.minecraft.entity.EnumCreatureType;
 import net.minecraft.init.Blocks;
@@ -29,6 +17,18 @@ import net.minecraft.world.chunk.storage.ExtendedBlockStorage;
 import com.gtnewhorizon.gtnhlib.util.StdLCG;
 import com.gtnewhorizon.gtnhlib.util.data.BlockMeta;
 import com.gtnewhorizon.gtnhlib.util.data.ImmutableBlockMeta;
+import com.gtnewhorizons.terrainhorizons.api.dimension.DimensionTH;
+import com.gtnewhorizons.terrainhorizons.api.dimension.biome.BiomeBlockPalette;
+import com.gtnewhorizons.terrainhorizons.api.dimension.biome.BiomeGenTH;
+import com.gtnewhorizons.terrainhorizons.api.dimension.biome.DefaultBlockPalette;
+import com.gtnewhorizons.terrainhorizons.api.dimension.cave.CaveShape;
+import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.feature.SurfaceFeature;
+import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.feature.UndergroundFeature;
+import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.modifier.ModifierHandler;
+import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.noise.NoiseSampler;
+import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.noise.NormalizedSampler;
+import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.noise.OctavesSampler;
+import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.noise.ScaledSampler;
 
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
 import lombok.Getter;
@@ -215,10 +215,12 @@ public class ChunkProviderTH implements IChunkProvider, THPlanetGenerator {
                         if (replacementBlock != null) {
                             block = replacementBlock;
                         } else {
-                            block = palette.getTopBlocks().getStrataBlock(y);
+                            block = palette.getTopBlocks()
+                                .getStrataBlock(y);
                         }
                     } else {
-                        block = palette.getFillerBlocks().getStrataBlock(y);
+                        block = palette.getFillerBlocks()
+                            .getStrataBlock(y);
                     }
 
                     long oceanTimeStart = 0;
@@ -474,6 +476,5 @@ public class ChunkProviderTH implements IChunkProvider, THPlanetGenerator {
     /**
      * Writes a debug message for testing purposes only
      */
-    public void writeDebug() {
-    }
+    public void writeDebug() {}
 }

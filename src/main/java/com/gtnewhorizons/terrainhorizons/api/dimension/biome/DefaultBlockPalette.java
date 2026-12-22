@@ -1,10 +1,10 @@
 package com.gtnewhorizons.terrainhorizons.api.dimension.biome;
 
-import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.StratificationFunction;
 import net.minecraft.init.Blocks;
 
 import com.gtnewhorizon.gtnhlib.util.data.BlockMeta;
 import com.gtnewhorizon.gtnhlib.util.data.ImmutableBlockMeta;
+import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.StratificationFunction;
 
 public class DefaultBlockPalette implements BiomeBlockPalette {
 
