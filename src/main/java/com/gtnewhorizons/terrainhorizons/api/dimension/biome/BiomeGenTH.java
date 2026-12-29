@@ -1,39 +1,25 @@
 package com.gtnewhorizons.terrainhorizons.api.dimension.biome;
 
-import java.util.List;
-
-import com.gtnewhorizon.gtnhlib.util.data.ImmutableBlockMeta;
-import com.gtnewhorizons.terrainhorizons.api.dimension.cave.CaveShape;
+import com.gtnewhorizons.terrainhorizons.api.dimension.geology.GeoRegion;
 import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.StratificationFunction;
-import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.TerrainConfiguration;
-import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.details.Terrain3D;
 import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.feature.SurfaceFeature;
 import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.feature.UndergroundFeature;
+import lombok.Getter;
 import net.minecraft.world.biome.BiomeGenBase;
 
-import lombok.Getter;
+import java.util.List;
 
 /**
  * The class holding all generation fields for Biome generation
  */
 @Getter
 public class BiomeGenTH extends BiomeGenBase implements BiomeBlockPalette {
-
     private final StratificationFunction topBlocks;
     private final StratificationFunction soilBlocks;
-    private final TerrainConfiguration terrain;
-    private final int oceanHeight;
-    private final ImmutableBlockMeta oceanFiller;
-    private final ImmutableBlockMeta oceanSurface;
     private final List<SurfaceFeature> surfaceFeatures;
     private final List<UndergroundFeature> undergroundFeatures;
     private final int surfaceThickness;
-    private final ImmutableBlockMeta oceanCrackBlock;
-    private final float oceanCrackThickness;
-    private final int oceanCrackComplexity;
-    private final StratificationFunction fillerBlocks;
-    private final CaveShape caveShape;
-    private final Terrain3D terrain3d;
+    private final GeoRegion geoRegion;
 
     /**
      * Creates a biome generator and configures it based on the provided builder
@@ -50,14 +36,9 @@ public class BiomeGenTH extends BiomeGenBase implements BiomeBlockPalette {
         this.setTemperatureRainfall(b.temperature, b.rainfall);
         this.enableRain = b.enableRain;
 
-        this.fillerBlocks = b.fillerBlocks;
+        this.surfaceThickness = b.surfaceThickness;
         this.topBlocks = b.topBlocks;
         this.soilBlocks = b.soilBlocks;
-        this.oceanHeight = b.oceanHeight;
-        this.oceanFiller = b.oceanFiller;
-        this.oceanSurface = b.oceanSurface;
-        this.caveShape = b.caveShape;
-        this.terrain3d = b.terrain3d;
 
         this.spawnableCaveCreatureList = b.mobsCave;
         this.spawnableCreatureList = b.mobsGeneral;
@@ -66,13 +47,6 @@ public class BiomeGenTH extends BiomeGenBase implements BiomeBlockPalette {
         this.flowers = b.flowers;
         this.surfaceFeatures = b.surfaceFeatures;
         this.undergroundFeatures = b.undergroundFeatures;
-        this.surfaceThickness = b.surfaceThickness;
-        this.oceanCrackThickness = b.oceanCrackThickness;
-        this.oceanCrackBlock = b.oceanCrackBlock;
-        this.oceanCrackComplexity = b.oceanCrackComplexity;
-
-        // Set terrain if there is one, if not build a default
-        this.terrain = b.terrain != null ? b.terrain
-            : TerrainConfiguration.builder().build();
+        this.geoRegion = b.geoRegion;
     }
 }

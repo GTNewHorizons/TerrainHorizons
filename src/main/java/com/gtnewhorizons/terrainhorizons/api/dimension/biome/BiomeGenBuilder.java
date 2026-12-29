@@ -1,11 +1,9 @@
 package com.gtnewhorizons.terrainhorizons.api.dimension.biome;
 
-import java.util.ArrayList;
-import java.util.List;
-
 import com.gtnewhorizon.gtnhlib.util.data.BlockMeta;
 import com.gtnewhorizon.gtnhlib.util.data.ImmutableBlockMeta;
 import com.gtnewhorizons.terrainhorizons.api.dimension.cave.CaveShape;
+import com.gtnewhorizons.terrainhorizons.api.dimension.geology.GeoRegion;
 import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.StratificationFunction;
 import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.TerrainConfiguration;
 import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.details.Terrain3D;
@@ -16,6 +14,9 @@ import net.minecraft.init.Blocks;
 import net.minecraft.world.biome.BiomeGenBase.FlowerEntry;
 import net.minecraft.world.biome.BiomeGenBase.Height;
 import net.minecraft.world.biome.BiomeGenBase.SpawnListEntry;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * The builder for biome generation
@@ -46,6 +47,7 @@ public class BiomeGenBuilder {
     StratificationFunction fillerBlocks;
     CaveShape caveShape;
     Terrain3D terrain3d;
+    GeoRegion geoRegion;
 
     List<FlowerEntry> flowers = List.of();
     List<SpawnListEntry> mobsWater = List.of();
@@ -186,11 +188,6 @@ public class BiomeGenBuilder {
         return this;
     }
 
-    public BiomeGenBuilder terrain3d(Terrain3D terrain3d) {
-        this.terrain3d = terrain3d;
-        return this;
-    }
-
     /**
      * Sets the mobs able to spawn in this biome
      *
@@ -257,6 +254,11 @@ public class BiomeGenBuilder {
      */
     public BiomeGenBuilder flowers(List<FlowerEntry> list) {
         this.flowers = list;
+        return this;
+    }
+
+    public BiomeGenBuilder geoRegion(GeoRegion geoRegion) {
+        this.geoRegion = geoRegion;
         return this;
     }
 
