@@ -2,11 +2,11 @@ package com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.modifier;
 
 import java.util.Arrays;
 
-import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.math.Smoothstep;
 import net.minecraft.world.World;
 import net.minecraft.world.gen.NoiseGeneratorOctaves;
 
 import com.gtnewhorizon.gtnhlib.util.StdLCG;
+import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.math.Smoothstep;
 
 /**
  * Handles all terrain modifiers and intervals on them

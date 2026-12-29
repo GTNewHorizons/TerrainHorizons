@@ -9,6 +9,9 @@ import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraft.world.chunk.IChunkProvider;
 import net.minecraftforge.client.IRenderHandler;
 
+import com.gtnewhorizons.terrainhorizons.api.dimension.DimensionTH;
+import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.GeoRegionMatrixGenerator;
+
 /**
  * A builder class to generate a world provider with configuration
  */

@@ -9,11 +9,6 @@ import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.TerrainConfigura
 import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.details.Terrain3D;
 import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.feature.SurfaceFeature;
 import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.feature.UndergroundFeature;
-import net.minecraft.block.Block;
-import net.minecraft.init.Blocks;
-import net.minecraft.world.biome.BiomeGenBase.FlowerEntry;
-import net.minecraft.world.biome.BiomeGenBase.Height;
-import net.minecraft.world.biome.BiomeGenBase.SpawnListEntry;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -122,6 +117,7 @@ public class BiomeGenBuilder {
 
     /**
      * Sets the soil block of the biome (ground cover blocks right below the surface)
+     *
      * @param soilBlocks The required soil block
      * @return Configured builder
      */

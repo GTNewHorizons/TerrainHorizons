@@ -44,6 +44,6 @@ dependencies {
 
     compileOnly('org.projectlombok:lombok:1.18.46')
     annotationProcessor('org.projectlombok:lombok:1.18.46')
-    implementation("com.cardinalstar.cubicchunks:CubicChunks1710:v0.1.23-alpha-pre:dev")
-    testRuntimeOnly("com.cardinalstar.cubicchunks:CubicChunks1710:v0.1.23-alpha-pre:dev")
+    implementation("com.cardinalstar.cubicchunks:CubicChunks1710:v0.2.0:dev")
+    testRuntimeOnly("com.cardinalstar.cubicchunks:CubicChunks1710:v0.2.0:dev")
 }

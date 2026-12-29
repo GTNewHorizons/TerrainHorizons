@@ -1,9 +1,10 @@
 package com.gtnewhorizons.terrainhorizons.api.dimension.worldgen;
 
+import net.minecraft.world.gen.NoiseGeneratorOctaves;
+
 import com.gtnewhorizon.gtnhlib.util.data.ImmutableBlockMeta;
 import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.modifier.ModifierHandler;
 import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.modifier.TerrainModifierEntry;
-import net.minecraft.world.gen.NoiseGeneratorOctaves;
 
 /**
  * Template for creating terrain presets
@@ -23,8 +24,8 @@ public abstract class TerrainPreset {
     }
 
     public abstract void generate(double[] hm, double height, double width, int chunkX, int chunkZ,
-                                     double[] terrainRelevance, ImmutableBlockMeta[] surfaceReplacementMap, ImmutableBlockMeta replacementBlock,
-                                     NoiseGeneratorOctaves noiseGen, TerrainModifierEntry modifierEntry, ModifierHandler modifierHandler);
+        double[] terrainRelevance, ImmutableBlockMeta[] surfaceReplacementMap, ImmutableBlockMeta replacementBlock,
+        NoiseGeneratorOctaves noiseGen, TerrainModifierEntry modifierEntry, ModifierHandler modifierHandler);
 
     /**
      * Generates Perlin noise for a given chunk
@@ -34,7 +35,8 @@ public abstract class TerrainPreset {
      * @param scale  the scale of the perlin noise effect
      * @return A matrix of variations based on noise output
      */
-    protected static double[] generatePerlinNoise(int chunkX, int chunkZ, double scale, NoiseGeneratorOctaves noiseGen) {
+    protected static double[] generatePerlinNoise(int chunkX, int chunkZ, double scale,
+        NoiseGeneratorOctaves noiseGen) {
         chunkX *= 16;
         chunkZ *= 16;
         double[] noise = noiseGen.generateNoiseOctaves(new double[256], chunkZ, chunkX, 16, 16, scale, scale, 0);
