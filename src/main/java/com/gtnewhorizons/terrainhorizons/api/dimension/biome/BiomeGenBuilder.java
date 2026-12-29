@@ -9,6 +9,9 @@ import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.TerrainConfigura
 import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.details.Terrain3D;
 import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.feature.SurfaceFeature;
 import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.feature.UndergroundFeature;
+import net.minecraft.block.Block;
+import net.minecraft.init.Blocks;
+import net.minecraft.world.biome.BiomeGenBase;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -23,7 +26,7 @@ public class BiomeGenBuilder {
     private final ImmutableBlockMeta stone = new BlockMeta(Blocks.stone, 0);
 
     String name = "unset";
-    Height height = new Height(0, 0);
+    BiomeGenBase.Height height = new BiomeGenBase.Height(0, 0);
     float temperature = 0.4F;
     float rainfall = 0.0F;
     TerrainConfiguration terrain;
@@ -44,11 +47,11 @@ public class BiomeGenBuilder {
     Terrain3D terrain3d;
     GeoRegion geoRegion;
 
-    List<FlowerEntry> flowers = List.of();
-    List<SpawnListEntry> mobsWater = List.of();
-    List<SpawnListEntry> mobsCave = List.of();
-    List<SpawnListEntry> mobsGeneral = List.of();
-    List<SpawnListEntry> mobsMonster = List.of();
+    List<BiomeGenBase.FlowerEntry> flowers = List.of();
+    List<BiomeGenBase.SpawnListEntry> mobsWater = List.of();
+    List<BiomeGenBase.SpawnListEntry> mobsCave = List.of();
+    List<BiomeGenBase.SpawnListEntry> mobsGeneral = List.of();
+    List<BiomeGenBase.SpawnListEntry> mobsMonster = List.of();
 
     /**
      * Instantiates a builder for a given biome ID
@@ -78,7 +81,7 @@ public class BiomeGenBuilder {
      * @return Configured builder
      */
     public BiomeGenBuilder height(float low, float high) {
-        this.height = new Height(low, high);
+        this.height = new BiomeGenBase.Height(low, high);
         return this;
     }
 
@@ -190,7 +193,7 @@ public class BiomeGenBuilder {
      * @param list The list of possible spawns
      * @return Configured builder
      */
-    public BiomeGenBuilder mobsAll(List<SpawnListEntry> list) {
+    public BiomeGenBuilder mobsAll(List<BiomeGenBase.SpawnListEntry> list) {
         this.mobsGeneral = list;
         this.mobsMonster = list;
         this.mobsWater = list;
@@ -204,7 +207,7 @@ public class BiomeGenBuilder {
      * @param list The list of general mobs that can spawn
      * @return Configured builder
      */
-    public BiomeGenBuilder mobsGeneral(List<SpawnListEntry> list) {
+    public BiomeGenBuilder mobsGeneral(List<BiomeGenBase.SpawnListEntry> list) {
         this.mobsGeneral = list;
         return this;
     }
@@ -215,7 +218,7 @@ public class BiomeGenBuilder {
      * @param list The list of monster mobs that can spawn
      * @return Configured builder
      */
-    public BiomeGenBuilder mobsMonster(List<SpawnListEntry> list) {
+    public BiomeGenBuilder mobsMonster(List<BiomeGenBase.SpawnListEntry> list) {
         this.mobsMonster = list;
         return this;
     }
@@ -226,7 +229,7 @@ public class BiomeGenBuilder {
      * @param list The list of water mobs that can spawn
      * @return Configured builder
      */
-    public BiomeGenBuilder mobsWater(List<SpawnListEntry> list) {
+    public BiomeGenBuilder mobsWater(List<BiomeGenBase.SpawnListEntry> list) {
         this.mobsWater = list;
         return this;
     }
@@ -237,7 +240,7 @@ public class BiomeGenBuilder {
      * @param list The list of cave mobs that can spawn
      * @return Configured builder
      */
-    public BiomeGenBuilder mobsCave(List<SpawnListEntry> list) {
+    public BiomeGenBuilder mobsCave(List<BiomeGenBase.SpawnListEntry> list) {
         this.mobsCave = list;
         return this;
     }
@@ -248,7 +251,7 @@ public class BiomeGenBuilder {
      * @param list The list of flowers that can spawn
      * @return Configured builder
      */
-    public BiomeGenBuilder flowers(List<FlowerEntry> list) {
+    public BiomeGenBuilder flowers(List<BiomeGenBase.FlowerEntry> list) {
         this.flowers = list;
         return this;
     }
