@@ -1,9 +1,23 @@
 package com.gtnewhorizons.terrainhorizons.api.dimension.worldgen;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Random;
-
+import com.gtnewhorizon.gtnhlib.util.StdLCG;
+import com.gtnewhorizon.gtnhlib.util.data.BlockMeta;
+import com.gtnewhorizon.gtnhlib.util.data.ImmutableBlockMeta;
+import com.gtnewhorizons.terrainhorizons.api.dimension.DimensionTH;
+import com.gtnewhorizons.terrainhorizons.api.dimension.biome.BiomeBlockPalette;
+import com.gtnewhorizons.terrainhorizons.api.dimension.biome.BiomeGenTH;
+import com.gtnewhorizons.terrainhorizons.api.dimension.biome.DefaultBlockPalette;
+import com.gtnewhorizons.terrainhorizons.api.dimension.cave.CaveShape;
+import com.gtnewhorizons.terrainhorizons.api.dimension.geology.GeoRegion;
+import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.feature.SurfaceFeature;
+import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.feature.UndergroundFeature;
+import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.modifier.ModifierHandler;
+import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.noise.NoiseSampler;
+import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.noise.NormalizedSampler;
+import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.noise.OctavesSampler;
+import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.noise.ScaledSampler;
+import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
+import lombok.Getter;
 import net.minecraft.block.Block;
 import net.minecraft.entity.EnumCreatureType;
 import net.minecraft.init.Blocks;
@@ -14,24 +28,9 @@ import net.minecraft.world.chunk.Chunk;
 import net.minecraft.world.chunk.IChunkProvider;
 import net.minecraft.world.chunk.storage.ExtendedBlockStorage;
 
-import com.gtnewhorizon.gtnhlib.util.StdLCG;
-import com.gtnewhorizon.gtnhlib.util.data.BlockMeta;
-import com.gtnewhorizon.gtnhlib.util.data.ImmutableBlockMeta;
-import com.gtnewhorizons.terrainhorizons.api.dimension.DimensionTH;
-import com.gtnewhorizons.terrainhorizons.api.dimension.biome.BiomeBlockPalette;
-import com.gtnewhorizons.terrainhorizons.api.dimension.biome.BiomeGenTH;
-import com.gtnewhorizons.terrainhorizons.api.dimension.biome.DefaultBlockPalette;
-import com.gtnewhorizons.terrainhorizons.api.dimension.cave.CaveShape;
-import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.feature.SurfaceFeature;
-import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.feature.UndergroundFeature;
-import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.modifier.ModifierHandler;
-import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.noise.NoiseSampler;
-import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.noise.NormalizedSampler;
-import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.noise.OctavesSampler;
-import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.noise.ScaledSampler;
-
-import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
-import lombok.Getter;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
 
 /**
  * ChunkProvider implementation for Terrain Horizons (simple version without cubes)
@@ -44,6 +43,8 @@ public class ChunkProviderTH implements IChunkProvider, THPlanetGenerator {
     public static final int HEIGHT_LIMIT = 256;
 
     private static final DefaultBlockPalette DEFAULT_PALETTE = new DefaultBlockPalette();
+    private static final GeoRegion DEFAULT_REGION = new GeoRegion(_ -> new BlockMeta(Blocks.stone), TerrainConfiguration.builder().build(), null,
+        0, new BlockMeta(Blocks.water), new BlockMeta(Blocks.water), null, 0, 0, null);
 
     private static final ImmutableBlockMeta AIR = new BlockMeta(Blocks.air);
 
@@ -166,6 +167,7 @@ public class ChunkProviderTH implements IChunkProvider, THPlanetGenerator {
             System.out.println("Time for creating default variables: " + (defaultVariableTime));
         }
 
+        GeoRegion geoRegion = DEFAULT_REGION;
         for (int localX = 0; localX < CHUNK_WIDTH; localX++) {
             for (int localZ = 0; localZ < CHUNK_WIDTH; localZ++) {
                 long assignmentTimeStart = 0;
@@ -177,9 +179,13 @@ public class ChunkProviderTH implements IChunkProvider, THPlanetGenerator {
 
                 if (localBiome instanceof BiomeGenTH spaceBiome) {
                     palette = spaceBiome;
+                    geoRegion = spaceBiome.getGeoRegion();
+                    if (geoRegion == null) {
+                        geoRegion = DEFAULT_REGION;
+                    }
 
-                    if (caveShape == null || !caveShape.equals(spaceBiome.getCaveShape())) {
-                        caveShape = spaceBiome.getCaveShape();
+                    if (caveShape == null || !caveShape.equals(geoRegion.caveShape())) {
+                        caveShape = geoRegion.caveShape();
                     }
                 }
 
@@ -196,7 +202,7 @@ public class ChunkProviderTH implements IChunkProvider, THPlanetGenerator {
                     }
                 }
 
-                for (int y = 0; y < Math.max(palette.getOceanHeight(), terrainHeight); y++) {
+                for (int y = 0; y < Math.max(geoRegion.oceanHeight(), terrainHeight); y++) {
 
                     int sy = y >> 4;
 
@@ -219,18 +225,18 @@ public class ChunkProviderTH implements IChunkProvider, THPlanetGenerator {
                                 .getStrataBlock(y);
                         }
                     } else {
-                        block = palette.getFillerBlocks()
+                        block = geoRegion.fillerBlocks()
                             .getStrataBlock(y);
                     }
 
                     long oceanTimeStart = 0;
                     if (showDebug) oceanTimeStart = System.nanoTime();
 
-                    int oceanHeight = palette.getOceanHeight();
+                    int oceanHeight = geoRegion.oceanHeight();
 
                     if (y <= oceanHeight) {
                         if (y == terrainHeight - 1) {
-                            block = palette.getOceanSurface();
+                            block = geoRegion.oceanSurface();
                             isTerrain = false;
                         } else if (y > terrainHeight - 1) {
                             isTerrain = false;
@@ -239,21 +245,21 @@ public class ChunkProviderTH implements IChunkProvider, THPlanetGenerator {
 
                             boolean topTwoLayers = y == oceanHeight - 1 || y == oceanHeight - 2;
 
-                            boolean isCrack = oceanDepth >= 2 && palette.hasCracks()
+                            boolean isCrack = oceanDepth >= 2 && geoRegion.oceanCrackBlock() != null
                                 && topTwoLayers
                                 && isCrackBlock(
-                                    palette.getOceanCrackThickness(),
+                                    geoRegion.oceanCrackThickness(),
                                     chunkX * CHUNK_WIDTH + localX,
                                     chunkZ * CHUNK_WIDTH + localZ);
 
                             if (isCrack) {
                                 // The top layer should always be air and the lower blocks should be the crack blocks
-                                block = y == oceanHeight - 1 ? AIR : palette.getOceanCrackBlock();
+                                block = y == oceanHeight - 1 ? AIR : geoRegion.oceanCrackBlock();
                             } else {
                                 if (y == oceanHeight) {
-                                    block = palette.getOceanSurface();
+                                    block = geoRegion.oceanSurface();
                                 } else {
-                                    block = palette.getOceanFiller();
+                                    block = geoRegion.oceanFiller();
                                 }
                             }
                         }
