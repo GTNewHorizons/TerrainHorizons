@@ -1,7 +1,8 @@
 package com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.feature;
 
-import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.THPlanetGenerator;
 import net.minecraft.world.World;
+
+import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.THPlanetGenerator;
 
 /// A feature that is generated underground, on planets
 public interface UndergroundFeature {

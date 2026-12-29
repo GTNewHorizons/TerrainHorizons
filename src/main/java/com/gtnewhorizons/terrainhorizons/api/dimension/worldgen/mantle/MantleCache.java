@@ -5,17 +5,17 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Random;
 
-import com.gtnewhorizons.terrainhorizons.api.dimension.DimensionTH;
-import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.TerrainConfiguration;
-import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.TerrainFeature;
-import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.TerrainFeatureApplier;
-import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.modifier.ModifierHandler;
 import net.minecraft.world.World;
 import net.minecraft.world.gen.NoiseGeneratorOctaves;
 
 import com.gtnewhorizon.gtnhlib.hash.Fnv1a64;
 import com.gtnewhorizon.gtnhlib.util.StdLCG;
 import com.gtnewhorizon.gtnhlib.util.data.ImmutableBlockMeta;
+import com.gtnewhorizons.terrainhorizons.api.dimension.DimensionTH;
+import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.TerrainConfiguration;
+import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.TerrainFeature;
+import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.TerrainFeatureApplier;
+import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.modifier.ModifierHandler;
 
 /**
  * Caches mantle terrain generation data for 32 columns at a time
@@ -60,7 +60,8 @@ public class MantleCache {
      * @param floor   Terrain configuration for the floor
      * @return Record with all important data
      */
-    public MantleCacheData getLocalData(int columnX, int columnZ, TerrainConfiguration ceiling, TerrainConfiguration floor) {
+    public MantleCacheData getLocalData(int columnX, int columnZ, TerrainConfiguration ceiling,
+        TerrainConfiguration floor) {
         for (CacheEntry entry : cacheEntries) {
             if (entry.isCorrectCache(columnX, columnZ)) {
                 return entry.exportData;
@@ -73,7 +74,7 @@ public class MantleCache {
             floor,
             world,
             random,
-                terrainNoise,
+            terrainNoise,
             modifierHandler);
         cacheEntries.add(correctEntry);
         while (cacheEntries.size() > CACHE_LIMIT) {
@@ -107,8 +108,7 @@ public class MantleCache {
          * @param modifierHandler Handler for terrain modifiers
          */
         public CacheEntry(int columnX, int columnZ, TerrainConfiguration ceiling, TerrainConfiguration floor,
-                          World world, Random random, NoiseGeneratorOctaves terrainNoise,
-                          ModifierHandler modifierHandler) {
+            World world, Random random, NoiseGeneratorOctaves terrainNoise, ModifierHandler modifierHandler) {
             this.columnX = columnX;
             this.columnZ = columnZ;
             this.world = world;
@@ -126,7 +126,7 @@ public class MantleCache {
                     columnZ,
                     withSeed(columnX, columnZ, i++),
                     DEFAULT_RELEVANCE,
-                        terrainNoise,
+                    terrainNoise,
                     modifierHandler);
             }
             i = 0;
@@ -139,7 +139,7 @@ public class MantleCache {
                     columnZ,
                     withSeed(columnX, columnZ, i++),
                     DEFAULT_RELEVANCE,
-                        terrainNoise,
+                    terrainNoise,
                     modifierHandler);
             }
             i = 0;
@@ -154,7 +154,7 @@ public class MantleCache {
                     columnZ,
                     withSeed(columnX, columnZ, i++),
                     DEFAULT_RELEVANCE,
-                        terrainNoise,
+                    terrainNoise,
                     modifierHandler);
             }
             i = 0;
@@ -167,7 +167,7 @@ public class MantleCache {
                     columnZ,
                     withSeed(columnX, columnZ, i++),
                     DEFAULT_RELEVANCE,
-                        terrainNoise,
+                    terrainNoise,
                     modifierHandler);
             }
             exportData = new MantleCacheData(

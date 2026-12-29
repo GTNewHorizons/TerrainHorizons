@@ -1,10 +1,12 @@
 package com.gtnewhorizons.terrainhorizons.test;
 
-import com.gtnewhorizons.terrainhorizons.api.dimension.provider.WorldProviderTH;
-import cpw.mods.fml.common.FMLLog;
+import javax.annotation.Nullable;
+
 import net.minecraftforge.common.DimensionManager;
 
-import javax.annotation.Nullable;
+import com.gtnewhorizons.terrainhorizons.api.dimension.provider.WorldProviderTH;
+
+import cpw.mods.fml.common.FMLLog;
 
 public class DimensionRegistry {
 
