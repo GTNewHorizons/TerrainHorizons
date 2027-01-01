@@ -23,6 +23,7 @@ import com.gtnewhorizons.terrainhorizons.api.dimension.DimensionTH;
 import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.BiomeMatrixGenerator;
 import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.ChunkProviderTH;
 import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.CubicChunkProviderTH;
+import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.pregen.GeoRegionDistributor;
 
 import cpw.mods.fml.common.Optional;
 import cpw.mods.fml.relauncher.Side;
@@ -42,6 +43,7 @@ public class WorldProviderTH extends WorldProvider implements ICubicWorldProvide
     private BiomeGenBase[][] biomes;
 
     protected DimensionTH dimension;
+    protected GeoRegionDistributor geoRegionDistributor;
     protected boolean hasSky = true;
     protected float cloudHeight = Integer.MIN_VALUE;
     protected boolean isSurface = true;
@@ -118,7 +120,7 @@ public class WorldProviderTH extends WorldProvider implements ICubicWorldProvide
     @Override
     public IChunkProvider createChunkGenerator() {
         if (chunkGenSupplier == null) {
-            return new ChunkProviderTH(worldObj, dimension);
+            return new ChunkProviderTH(worldObj, dimension, geoRegionDistributor);
         }
         return chunkGenSupplier.get();
     }
@@ -126,7 +128,7 @@ public class WorldProviderTH extends WorldProvider implements ICubicWorldProvide
     @Optional.Method(modid = "cubicchunks")
     @Override
     public @Nullable IWorldGenerator createCubeGenerator() {
-        return new CubicChunkProviderTH(worldObj, dimension);
+        return new CubicChunkProviderTH(worldObj, dimension, geoRegionDistributor);
     }
 
     @Override

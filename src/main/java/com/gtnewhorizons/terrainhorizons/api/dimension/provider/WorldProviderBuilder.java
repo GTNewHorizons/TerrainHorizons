@@ -9,6 +9,7 @@ import net.minecraftforge.client.IRenderHandler;
 
 import com.gtnewhorizons.terrainhorizons.api.dimension.DimensionTH;
 import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.BiomeMatrixGenerator;
+import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.pregen.GeoRegionDistributor;
 
 /**
  * A builder class to generate a world provider with configuration
@@ -305,6 +306,17 @@ public class WorldProviderBuilder {
      */
     public WorldProviderBuilder weatherRenderer(IRenderHandler renderer) {
         provider.weatherRenderer = renderer;
+        return this;
+    }
+
+    /**
+     * Assigns the distributor responsible for geologic regions
+     *
+     * @param distributor The geologic region distributor
+     * @return Configured builder
+     */
+    public WorldProviderBuilder geoRegionDistributor(GeoRegionDistributor distributor) {
+        provider.geoRegionDistributor = distributor;
         return this;
     }
 

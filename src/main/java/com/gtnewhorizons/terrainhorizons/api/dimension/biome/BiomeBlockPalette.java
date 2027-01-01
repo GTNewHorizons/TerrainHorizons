@@ -1,6 +1,5 @@
 package com.gtnewhorizons.terrainhorizons.api.dimension.biome;
 
-import com.gtnewhorizon.gtnhlib.util.data.ImmutableBlockMeta;
 import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.StratificationFunction;
 
 public interface BiomeBlockPalette {
@@ -9,23 +8,5 @@ public interface BiomeBlockPalette {
 
     StratificationFunction getSoilBlocks();
 
-    StratificationFunction getFillerBlocks();
-
-    ImmutableBlockMeta getOceanFiller();
-
-    ImmutableBlockMeta getOceanSurface();
-
-    ImmutableBlockMeta getOceanCrackBlock();
-
-    default boolean hasCracks() {
-        return getOceanCrackBlock() != null && getOceanCrackThickness() > 0;
-    }
-
-    int getOceanHeight();
-
     int getSurfaceThickness();
-
-    float getOceanCrackThickness();
-
-    int getOceanCrackComplexity();
 }

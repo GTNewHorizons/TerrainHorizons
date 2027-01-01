@@ -1,8 +1,6 @@
 package com.gtnewhorizons.terrainhorizons.api.dimension.worldgen;
 
-import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.List;
 import java.util.Random;
 
 import net.minecraft.init.Blocks;
@@ -16,11 +14,13 @@ import com.gtnewhorizon.gtnhlib.util.data.BlockMeta;
 import com.gtnewhorizon.gtnhlib.util.data.ImmutableBlockMeta;
 import com.gtnewhorizons.terrainhorizons.api.dimension.DimensionTH;
 import com.gtnewhorizons.terrainhorizons.api.dimension.biome.BiomeGenTH;
+import com.gtnewhorizons.terrainhorizons.api.dimension.geology.GeoRegion;
 import com.gtnewhorizons.terrainhorizons.api.dimension.provider.WorldChunkManagerTH;
 import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.modifier.ModifierHandler;
+import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.pregen.GeoRegionData;
+import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.pregen.GeoRegionDistributor;
 
 import it.unimi.dsi.fastutil.longs.Long2ObjectLinkedOpenHashMap;
-import it.unimi.dsi.fastutil.objects.Reference2IntOpenHashMap;
 
 /// Handles biome detection, biome blending, height map calculations, and surface block detection.
 /// This is the core of the terrain generator; it provides the rough shape.
@@ -37,31 +37,26 @@ public final class HeightOracle {
     private final World world;
     private final WorldChunkManagerTH wcm;
     private final DimensionTH dimension;
+    private final GeoRegionDistributor geoRegionDistributor;
     private final ModifierHandler modifierHandler;
 
     private final boolean clampHeight;
 
     private final Long2ObjectLinkedOpenHashMap<ChunkData> cache = new Long2ObjectLinkedOpenHashMap<>();
 
-    private final Reference2IntOpenHashMap<BiomeGenBase> pooledBiomeIndices = new Reference2IntOpenHashMap<>();
-    private final List<BiomeGenBase> pooledBiomeList = new ArrayList<>();
-
-    private final BiomeGenBase[] pooledBlockBiomes = new BiomeGenBase[4];
-    private final double[] pooledBlockContrib = new double[4];
-    private final double[][] pooledBiomeContrib;
-
     private final StdLCG rand = new StdLCG();
     private final NoiseGeneratorOctaves terrainNoise;
 
-    public HeightOracle(World world, DimensionTH dimension, boolean clampHeight, ModifierHandler modifierHandler) {
+    public HeightOracle(World world, DimensionTH dimension, boolean clampHeight, ModifierHandler modifierHandler,
+        GeoRegionDistributor geoRegionDistributor) {
         this.world = world;
         this.wcm = (WorldChunkManagerTH) world.getWorldChunkManager();
         this.dimension = dimension;
         this.clampHeight = clampHeight;
 
-        this.pooledBiomeContrib = new double[wcm.getBiomeCount()][CHUNK_AREA];
         this.terrainNoise = new NoiseGeneratorOctaves(new StdLCG(world.getSeed()), 4);
         this.modifierHandler = modifierHandler;
+        this.geoRegionDistributor = geoRegionDistributor;
     }
 
     public static final class ChunkData {
@@ -70,6 +65,7 @@ public final class HeightOracle {
         public double heightMin, heightMax;
         public final ImmutableBlockMeta[] surfaceBlocks = new ImmutableBlockMeta[CHUNK_AREA];
         public final BiomeGenBase[] biomes = new BiomeGenBase[CHUNK_AREA];
+        public final GeoRegion[] primaryRegions = new GeoRegion[CHUNK_AREA];
     }
 
     public ChunkData getOrCompute(int cx, int cz) {
@@ -79,7 +75,7 @@ public final class HeightOracle {
 
         data = new ChunkData();
 
-        this.computeChunkData(cx, cz, data.heightmap, data.surfaceBlocks, data.biomes);
+        this.computeChunkData(cx, cz, data.heightmap, data.surfaceBlocks, data.biomes, data.primaryRegions);
 
         data.heightMin = Double.MAX_VALUE;
         data.heightMax = Double.MIN_VALUE;
@@ -106,9 +102,9 @@ public final class HeightOracle {
         int local = (worldX & 15) + ((worldZ & 15) << 4);
         int h = (int) data.heightmap[local];
         if (worldY < h) return false;
-        BiomeGenBase b = data.biomes[local];
-        if (b instanceof BiomeGenTH bgs) {
-            int oceanHeight = bgs.getOceanHeight();
+        GeoRegion geoRegion = data.primaryRegions[local];
+        if (geoRegion != null) {
+            int oceanHeight = geoRegion.oceanHeight();
             if (worldY <= oceanHeight) return false;
         }
         return true;
@@ -122,6 +118,7 @@ public final class HeightOracle {
         int local = (worldX & 15) + ((worldZ & 15) << 4);
         int h = (int) data.heightmap[local];
         BiomeGenBase b = data.biomes[local];
+        GeoRegion geoRegion = data.primaryRegions[local];
         if (worldY < h) {
             if (worldY == h - 1) {
                 ImmutableBlockMeta surf = data.surfaceBlocks[local];
@@ -133,15 +130,15 @@ public final class HeightOracle {
                 }
                 return STONE;
             }
-            if (b instanceof BiomeGenTH bgs) {
-                return bgs.getFillerBlocks()
+            if (geoRegion != null) {
+                return geoRegion.fillerBlocks()
                     .getStrataBlock(worldY);
             }
             return STONE;
         }
-        if (b instanceof BiomeGenTH bgs) {
-            int oceanHeight = bgs.getOceanHeight();
-            if (worldY <= oceanHeight) return bgs.getOceanFiller();
+        if (geoRegion != null) {
+            int oceanHeight = geoRegion.oceanHeight();
+            if (worldY <= oceanHeight) return geoRegion.oceanFiller();
         }
         return AIR;
     }
@@ -159,77 +156,35 @@ public final class HeightOracle {
     }
 
     public void computeChunkData(int cx, int cz, double[] outHeightMap, ImmutableBlockMeta[] outSurfaceBlocks,
-        BiomeGenBase[] outBiomes) {
+        BiomeGenBase[] outBiomes, GeoRegion[] primaryRegions) {
         Arrays.fill(outSurfaceBlocks, null);
         Arrays.fill(outBiomes, null);
+        Arrays.fill(primaryRegions, null);
 
-        Reference2IntOpenHashMap<BiomeGenBase> biomeIdxOf = this.pooledBiomeIndices;
-        List<BiomeGenBase> biomeList = this.pooledBiomeList;
-
-        biomeIdxOf.clear();
-        biomeIdxOf.defaultReturnValue(-1);
-        biomeList.clear();
-
-        // [biome index][column index] -> biome contribution for column
-        double[][] biomeContrib = this.pooledBiomeContrib;
-        // adjacent biomes for the current column
-        BiomeGenBase[] blockBiomes = this.pooledBlockBiomes;
-        // the biome contributions for the current column
-        double[] blockContrib = this.pooledBlockContrib;
-
+        // Fetch biomes
         for (int x = 0; x < CHUNK_WIDTH; x++) {
             for (int z = 0; z < CHUNK_WIDTH; z++) {
-                wcm.getLocalBiomes(cx * CHUNK_WIDTH + x, cz * CHUNK_WIDTH + z, blockBiomes);
-                wcm.getLocalBiomeSignificance(ALLOWED_DIVERGENCE, blockContrib);
-
-                double sum = 0;
-                int contribSize = blockContrib.length;
-                for (int i = 0; i < contribSize; i++) {
-                    final double originalContrib = blockContrib[i];
-                    final double squaredContrib = originalContrib * originalContrib;
-                    blockContrib[i] = -1 * (squaredContrib * originalContrib * 2) + squaredContrib * 3;
-                    sum += blockContrib[i];
-                }
-
-                double sumInv = 1d / sum;
-
-                for (int i = 0; i < contribSize; i++) {
-                    blockContrib[i] *= sumInv;
-                }
-
-                double maxContrib = 0;
-
-                for (int i = 0; i < contribSize; i++) {
-                    final BiomeGenBase biome = blockBiomes[i];
-
-                    int biomeIndex = biomeIdxOf.getInt(biome);
-                    if (biomeIndex < 0) {
-                        biomeIndex = biomeList.size();
-                        biomeList.add(biome);
-                        biomeIdxOf.put(biome, biomeIndex);
-                        Arrays.fill(biomeContrib[biomeIndex], 0);
-                    }
-
-                    if (blockContrib[i] > maxContrib) {
-                        maxContrib = blockContrib[i];
-                        outBiomes[x + (z << 4)] = biome;
-                    }
-
-                    biomeContrib[biomeIndex][x + (z << 4)] += blockContrib[i];
-                }
+                outBiomes[x + (z << 4)] = wcm.getBiomeGenAt((cx << 4) + x, (cz << 4) + z);
             }
         }
 
-        for (int biomeIndex = 0; biomeIndex < biomeList.size(); biomeIndex++) {
-            BiomeGenBase currentBiome = biomeList.get(biomeIndex);
+        // Grab geologic region data
+        geoRegionDistributor.updateLocation(cx, cz);
+        GeoRegionData geoRegionData = geoRegionDistributor.getLocalRegionData(cx, cz);
+        GeoRegion[] regions = geoRegionData.regions();
+        System.arraycopy(geoRegionData.primaryRegions(), 0, primaryRegions, 0, CHUNK_AREA);
 
-            if (!(currentBiome instanceof BiomeGenTH spaceBiome)) {
-                continue;
+        // Stack terrain features on top of each other
+        for (int regionIndex = 0; regionIndex < regions.length; regionIndex++) {
+            double[] terrainRelevance = geoRegionData.significances()[regionIndex];
+            GeoRegion geoRegion = regions[regionIndex];
+            TerrainConfiguration terrain;
+            if (geoRegion != null) {
+                terrain = geoRegion.terrain();
+            } else {
+                terrain = TerrainConfiguration.builder()
+                    .build();
             }
-
-            double[] terrainRelevance = biomeContrib[biomeIndex];
-
-            TerrainConfiguration terrain = spaceBiome.getTerrain();
 
             int i = 0;
 

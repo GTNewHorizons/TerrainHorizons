@@ -36,6 +36,7 @@ import com.gtnewhorizons.terrainhorizons.api.dimension.biome.BiomeBlockPalette;
 import com.gtnewhorizons.terrainhorizons.api.dimension.biome.BiomeGenTH;
 import com.gtnewhorizons.terrainhorizons.api.dimension.biome.DefaultBlockPalette;
 import com.gtnewhorizons.terrainhorizons.api.dimension.cave.CaveShape;
+import com.gtnewhorizons.terrainhorizons.api.dimension.geology.GeoRegion;
 import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.details.Terrain3D;
 import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.feature.SurfaceFeature;
 import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.feature.UndergroundFeature;
@@ -47,6 +48,7 @@ import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.noise.NoiseSampl
 import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.noise.NormalizedSampler;
 import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.noise.OctavesSampler;
 import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.noise.ScaledSampler;
+import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.pregen.GeoRegionDistributor;
 
 import lombok.Getter;
 
@@ -75,7 +77,18 @@ public class CubicChunkProviderTH implements IWorldGenerator, THPlanetGenerator 
     private final MantleCache lowerMantleCache;
 
     private static final DefaultBlockPalette DEFAULT_PALETTE = new DefaultBlockPalette();
-
+    private static final GeoRegion DEFAULT_REGION = new GeoRegion(
+        _ -> new BlockMeta(Blocks.stone),
+        TerrainConfiguration.builder()
+            .build(),
+        null,
+        0,
+        new BlockMeta(Blocks.water),
+        new BlockMeta(Blocks.water),
+        null,
+        0,
+        0,
+        null);
     private static final ImmutableBlockMeta AIR = new BlockMeta(Blocks.air);
 
     @Getter
@@ -91,12 +104,12 @@ public class CubicChunkProviderTH implements IWorldGenerator, THPlanetGenerator 
 
     public record DeferredWrite(int x, int y, int z, Block block, int meta) {}
 
-    public CubicChunkProviderTH(World world, DimensionTH dimension) {
+    public CubicChunkProviderTH(World world, DimensionTH dimension, GeoRegionDistributor geoRegionDistributor) {
         ((ICubicWorldInternal) world).setHeightBounds(WORLD_DEPTH_LIMIT, WORLD_HEIGHT_LIMIT);
         this.dimension = dimension;
         this.worldObj = world;
         this.modifierHandler = new ModifierHandler(world);
-        this.heightOracle = new HeightOracle(world, dimension, false, modifierHandler);
+        this.heightOracle = new HeightOracle(world, dimension, false, modifierHandler, geoRegionDistributor);
 
         this.rand = new StdLCG(world.getSeed());
         this.crackNoise1 = new NormalizedSampler(new ScaledSampler(new OctavesSampler(rand, 2), 0.05));
@@ -184,34 +197,40 @@ public class CubicChunkProviderTH implements IWorldGenerator, THPlanetGenerator 
             }
         }
 
+        GeoRegion geoRegion;
         for (int localX = 0; localX < CHUNK_WIDTH; localX++) {
             for (int localZ = 0; localZ < CHUNK_WIDTH; localZ++) {
                 BiomeGenBase localBiome = data.biomes[localX + localZ * CHUNK_WIDTH];
+
+                // Process geologic region data
+                geoRegion = data.primaryRegions[localX + localZ * CHUNK_WIDTH];
+                if (geoRegion == null) {
+                    geoRegion = DEFAULT_REGION;
+                }
+                Terrain3D replacement3d = geoRegion.terrain3d();
+                if (crustCaves == null || !crustCaves.equals(geoRegion.caveShape())) {
+                    crustCaves = geoRegion.caveShape();
+                }
+                if (terrain3d == null && replacement3d != null || replacement3d == null && terrain3d != null
+                    || replacement3d != null && !replacement3d.equals(terrain3d)) {
+                    terrain3d = replacement3d;
+                }
 
                 BiomeBlockPalette palette = DEFAULT_PALETTE;
 
                 // Check if the biome is a TerrainHorizons biome and specify additional biome content
                 if (localBiome instanceof BiomeGenTH thBiome) {
                     palette = thBiome;
-                    Terrain3D biome3d = thBiome.getTerrain3d();
-
-                    if (crustCaves == null || !crustCaves.equals(thBiome.getCaveShape())) {
-                        crustCaves = thBiome.getCaveShape();
-                    }
-                    if (terrain3d == null && biome3d != null || biome3d == null && terrain3d != null
-                        || biome3d != null && !biome3d.equals(terrain3d)) {
-                        terrain3d = biome3d;
-                    }
                 }
 
                 int terrainHeight = Math.max(UPPER_MANTLE_CEILING, (int) data.heightmap[localX + (localZ << 4)]);
 
                 // Prepare cave generation if present
                 if (crustCaves != null) {
-                    if (!crustCaves.needsSetup()) {
+                    if (crustCaves.needsSetup()) {
                         crustCaves.prepareCaveShape(rand);
                     }
-                    if (!crustCaves.needsCaching(cubeX, cubeZ)) {
+                    if (crustCaves.needsCaching(cubeX, cubeZ)) {
                         crustCaves.prepareCaveCache(cubeX, cubeZ);
                     }
                 }
@@ -228,7 +247,7 @@ public class CubicChunkProviderTH implements IWorldGenerator, THPlanetGenerator 
                     terrain3dHeight = terrain3d.getHeight(localX, localZ);
                 }
 
-                int genHeight = Math.max(palette.getOceanHeight(), terrainHeight + terrain3dHeight);
+                int genHeight = Math.max(geoRegion.oceanHeight(), terrainHeight + terrain3dHeight);
 
                 int minY = cubeY << 4;
                 int maxY = Math.min(minY + 16, genHeight);
@@ -255,18 +274,18 @@ public class CubicChunkProviderTH implements IWorldGenerator, THPlanetGenerator 
                         }
 
                     } else if (isSolidBlock) {
-                        block = palette.getFillerBlocks()
+                        block = geoRegion.fillerBlocks()
                             .getStrataBlock(y);
                     } else {
                         block = AIR;
                     }
 
-                    int oceanHeight = palette.getOceanHeight();
+                    int oceanHeight = geoRegion.oceanHeight();
 
                     // Handle ocean logic if necessary
                     if (y < oceanHeight) {
                         if (y == terrainHeight) { // Handle surface of the ocean
-                            block = palette.getOceanSurface();
+                            block = geoRegion.oceanSurface();
                             isSolidBlock = false;
                         } else if (y > terrainHeight) { // Handle ocean itself
                             isSolidBlock = false;
@@ -276,22 +295,22 @@ public class CubicChunkProviderTH implements IWorldGenerator, THPlanetGenerator 
                             boolean topTwoLayers = y == oceanHeight - 1 || y == oceanHeight - 2;
 
                             // Check if a cracked surface should generate
-                            boolean isCrack = oceanDepth >= 2 && palette.hasCracks()
+                            boolean isCrack = oceanDepth >= 2 && geoRegion.oceanCrackBlock() != null
                                 && topTwoLayers
                                 && isCrackBlock(
-                                    palette.getOceanCrackThickness(),
+                                    geoRegion.oceanCrackThickness(),
                                     cubeX * CHUNK_WIDTH + localX,
                                     cubeZ * CHUNK_WIDTH + localZ);
 
                             if (isCrack) {
                                 // The top layer should always be air and the lower blocks should be the crack blocks
-                                block = y == oceanHeight - 1 ? palette.getOceanCrackBlock() : palette.getOceanFiller();
+                                block = y == oceanHeight - 1 ? geoRegion.oceanCrackBlock() : geoRegion.oceanFiller();
                             } else {
                                 // Fill out ocean with surface and filler blocks
                                 if (y == oceanHeight - 1) {
-                                    block = palette.getOceanSurface();
+                                    block = geoRegion.oceanSurface();
                                 } else {
-                                    block = palette.getOceanFiller();
+                                    block = geoRegion.oceanFiller();
                                 }
                             }
                         }

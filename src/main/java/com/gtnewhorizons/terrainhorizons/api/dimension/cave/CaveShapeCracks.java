@@ -111,13 +111,13 @@ public class CaveShapeCracks implements CaveShape {
     }
 
     @Override
-    public boolean isInCave(int localX, int localY, int localZ, int height) {
+    public boolean isInCave(int localX, int localY, int localZ, int terrainHeight) {
         if (localY < lowerLimit || localY >= heightLimit + lowerLimit) {
             return false;
         }
         double localNoise = caveCache[localX + localZ * CHUNK_WIDTH][localY - lowerLimit];
 
-        int ceilingDistance = height - localY + 1;
+        int ceilingDistance = Math.min(terrainHeight - localY + 1, (heightLimit + lowerLimit) - localY);
 
         double boundTightening = 0;
 
