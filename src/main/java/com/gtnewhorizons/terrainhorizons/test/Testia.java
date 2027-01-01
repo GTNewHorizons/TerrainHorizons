@@ -139,55 +139,51 @@ public class Testia {
                     TerrainModifier.WEIRDNESS.maximum)
                 .endFeature()
                 .build());
-        BiomeGenBase desert = createBiome("Testia Desert",
-            height -> {
-                if (height < 0) {
-                    return gravel;
-                } else if (height < 64) {
-                    return sand;
-                } else if (height < 128) {
-                    return cobblestone;
-                }
-                return stone;
-            },
-            height -> {
-                if (height < 0) {
-                    return gravel;
-                } else if (height < 64) {
-                    return sandstone;
-                } else if (height < 128) {
-                    return cobblestone;
-                }
-                return stone;
-            }, 1, 0);
-        BiomeGenBase iceDesert = createBiome("Testia Ice Desert",
-            height -> {
-                if (height < 0) {
-                    return gravel;
-                } else if (height < 4) {
-                    return sand;
-                } else if (height < 128) {
-                    return snow;
-                }
-                return ice;
-            },
-            height -> {
-                if (height < 0) {
-                    return gravel;
-                } else if (height < 4) {
-                    return sandstone;
-                } else if (height < 64) {
-                    return snow;
-                }
-                return ice;
-            }, 0, 0);
+        BiomeGenBase desert = createBiome("Testia Desert", height -> {
+            if (height < 0) {
+                return gravel;
+            } else if (height < 64) {
+                return sand;
+            } else if (height < 128) {
+                return cobblestone;
+            }
+            return stone;
+        }, height -> {
+            if (height < 0) {
+                return gravel;
+            } else if (height < 64) {
+                return sandstone;
+            } else if (height < 128) {
+                return cobblestone;
+            }
+            return stone;
+        }, 1, 0);
+        BiomeGenBase iceDesert = createBiome("Testia Ice Desert", height -> {
+            if (height < 0) {
+                return gravel;
+            } else if (height < 4) {
+                return sand;
+            } else if (height < 128) {
+                return snow;
+            }
+            return ice;
+        }, height -> {
+            if (height < 0) {
+                return gravel;
+            } else if (height < 4) {
+                return sandstone;
+            } else if (height < 64) {
+                return snow;
+            }
+            return ice;
+        }, 0, 0);
         builder.sky(true)
             .fog(0.4, 0.4, 0.4)
             .skyColor(0.3, 0.5, 0.5f)
             .avgGround(0)
             // Biome matrix
             .biomeMatrix(
-                new BiomeMatrixGenerator(new String[] { "JSD", "FPM", "TUI"})
+                new BiomeMatrixGenerator(new String[] { "JSD", "FPM", "TUI" })
                     .addBiomeEntry('J', createGrassyBiome("Testia Jungle", 1, 1))
                     .addBiomeEntry('S', createGrassyBiome("Testia Savanna", 1, 0.5F))
                     .addBiomeEntry('D', desert)
@@ -198,9 +194,8 @@ public class Testia {
                     .addBiomeEntry('U', createColdBiome("Testia Tundra", 0.5F))
                     .addBiomeEntry('I', iceDesert))
             // Geologic region distributor
-            .geoRegionDistributor(new TestiaGeoRegionDistributor(new GeoRegion[]{
-                volcanoes, border, lowlands, highlands
-            }))
+            .geoRegionDistributor(
+                new TestiaGeoRegionDistributor(new GeoRegion[] { volcanoes, border, lowlands, highlands }))
             // Finish
             .build(new DimensionTH(2, "Testia", "terrainhorizons.dimension.testia"));
     }
@@ -271,9 +266,9 @@ public class Testia {
         }, temperature, rainfall);
     }
 
-    protected static BiomeGenBase createBiome(String name, StratificationFunction topBlock, StratificationFunction soilBlock, float temperature, float rainfall) {
-        return new BiomeGenBuilder(BiomeIdOffsetter.getBiomeId())
-            .name(name)
+    protected static BiomeGenBase createBiome(String name, StratificationFunction topBlock,
+        StratificationFunction soilBlock, float temperature, float rainfall) {
+        return new BiomeGenBuilder(BiomeIdOffsetter.getBiomeId()).name(name)
             .topBlock(topBlock)
             .soilBlock(soilBlock)
             .temperature(temperature)
@@ -292,9 +287,9 @@ public class Testia {
         BlockMeta anorthosite = new BlockMeta(Blocks.iron_ore);
 
         return new GeoRegionBuilder().fillerBlocks(height -> {
-                if (height <= -32) return anorthosite;
-                return andesite;
-            })
+            if (height <= -32) return anorthosite;
+            return andesite;
+        })
             .terrain(terrainConfiguration)
             .ocean(Blocks.water, Blocks.water, OCEAN_HEIGHT)
             .caveShape(new CaveShapeCracks(128, -64))
@@ -305,11 +300,10 @@ public class Testia {
         BlockMeta basalt = new BlockMeta(Blocks.obsidian);
         BlockMeta gabbro = new BlockMeta(Blocks.stone);
 
-        return new GeoRegionBuilder()
-            .fillerBlocks(height -> {
-                if (height <= -32) return gabbro;
-                return basalt;
-            })
+        return new GeoRegionBuilder().fillerBlocks(height -> {
+            if (height <= -32) return gabbro;
+            return basalt;
+        })
             .terrain(terrainConfiguration)
             .ocean(Blocks.lava, basalt.getBlock(), OCEAN_HEIGHT)
             .oceanCracks(0.3F, Blocks.air, 4)

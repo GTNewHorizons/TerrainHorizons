@@ -44,8 +44,18 @@ public class ChunkProviderTH implements IChunkProvider, THPlanetGenerator {
     public static final int HEIGHT_LIMIT = 256;
 
     private static final DefaultBlockPalette DEFAULT_PALETTE = new DefaultBlockPalette();
-    private static final GeoRegion DEFAULT_REGION = new GeoRegion(_ -> new BlockMeta(Blocks.stone), TerrainConfiguration.builder().build(), null,
-        0, new BlockMeta(Blocks.water), new BlockMeta(Blocks.water), null, 0, 0, null);
+    private static final GeoRegion DEFAULT_REGION = new GeoRegion(
+        _ -> new BlockMeta(Blocks.stone),
+        TerrainConfiguration.builder()
+            .build(),
+        null,
+        0,
+        new BlockMeta(Blocks.water),
+        new BlockMeta(Blocks.water),
+        null,
+        0,
+        0,
+        null);
 
     private static final ImmutableBlockMeta AIR = new BlockMeta(Blocks.air);
 

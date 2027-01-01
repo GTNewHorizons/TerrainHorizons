@@ -3,6 +3,7 @@ package com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.pregen;
 import com.gtnewhorizons.terrainhorizons.api.dimension.geology.GeoRegion;
 
 public class TestiaGeoRegionDistributor implements GeoRegionDistributor {
+
     private static final int REGION_SIZE = 8;
     private static final int REGION_WIDTH = 2 << REGION_SIZE;
 

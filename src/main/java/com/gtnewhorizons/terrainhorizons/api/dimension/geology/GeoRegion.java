@@ -10,6 +10,5 @@ import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.details.Terrain3
  * A geologic region containing rules for calculating the terrain shape
  */
 public record GeoRegion(StratificationFunction fillerBlocks, TerrainConfiguration terrain, Terrain3D terrain3d,
-                        int oceanHeight, ImmutableBlockMeta oceanFiller, ImmutableBlockMeta oceanSurface,
-                        ImmutableBlockMeta oceanCrackBlock, float oceanCrackThickness, int oceanCrackComplexity, CaveShape caveShape) {
-}
+    int oceanHeight, ImmutableBlockMeta oceanFiller, ImmutableBlockMeta oceanSurface,
+    ImmutableBlockMeta oceanCrackBlock, float oceanCrackThickness, int oceanCrackComplexity, CaveShape caveShape) {}

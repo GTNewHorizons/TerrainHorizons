@@ -13,6 +13,7 @@ import java.util.List;
  */
 @Getter
 public class BiomeGenTH extends BiomeGenBase implements BiomeBlockPalette {
+
     private final StratificationFunction topBlocks;
     private final StratificationFunction soilBlocks;
     private final List<SurfaceFeature> surfaceFeatures;

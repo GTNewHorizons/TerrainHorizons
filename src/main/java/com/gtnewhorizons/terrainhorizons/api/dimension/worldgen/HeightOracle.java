@@ -45,7 +45,8 @@ public final class HeightOracle {
     private final StdLCG rand = new StdLCG();
     private final NoiseGeneratorOctaves terrainNoise;
 
-    public HeightOracle(World world, DimensionTH dimension, boolean clampHeight, ModifierHandler modifierHandler, GeoRegionDistributor geoRegionDistributor) {
+    public HeightOracle(World world, DimensionTH dimension, boolean clampHeight, ModifierHandler modifierHandler,
+        GeoRegionDistributor geoRegionDistributor) {
         this.world = world;
         this.wcm = (WorldChunkManagerTH) world.getWorldChunkManager();
         this.dimension = dimension;
@@ -179,7 +180,8 @@ public final class HeightOracle {
             if (geoRegion != null) {
                 terrain = geoRegion.terrain();
             } else {
-                terrain = TerrainConfiguration.builder().build();
+                terrain = TerrainConfiguration.builder()
+                    .build();
             }
 
             int i = 0;

@@ -310,6 +310,7 @@ public class WorldProviderBuilder {
 
     /**
      * Assigns the distributor responsible for geologic regions
+     *
      * @param distributor The geologic region distributor
      * @return Configured builder
      */

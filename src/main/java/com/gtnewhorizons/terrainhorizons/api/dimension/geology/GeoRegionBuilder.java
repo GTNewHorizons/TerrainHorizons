@@ -72,10 +72,19 @@ public class GeoRegionBuilder {
     public GeoRegion build() {
         // Set terrain if there is one. If not, build a default
         if (terrain == null) {
-            terrain = TerrainConfiguration.builder().build();
+            terrain = TerrainConfiguration.builder()
+                .build();
         }
-        return new GeoRegion(fillerBlocks, terrain, terrain3d, oceanHeight,
-            oceanFiller, oceanSurface, oceanCrackBlock, oceanCrackThickness,
-            oceanCrackComplexity, caveShape);
+        return new GeoRegion(
+            fillerBlocks,
+            terrain,
+            terrain3d,
+            oceanHeight,
+            oceanFiller,
+            oceanSurface,
+            oceanCrackBlock,
+            oceanCrackThickness,
+            oceanCrackComplexity,
+            caveShape);
     }
 }

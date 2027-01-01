@@ -41,9 +41,9 @@ public interface CaveShape {
     /**
      * Checks if a specific block is within a cave
      *
-     * @param localX x coordinate within the chunk
-     * @param localY y coordinate within the chunk
-     * @param localZ z coordinate within the chunk
+     * @param localX        x coordinate within the chunk
+     * @param localY        y coordinate within the chunk
+     * @param localZ        z coordinate within the chunk
      * @param terrainHeight Local terrain height
      * @return Whether the block is within a cave
      */
