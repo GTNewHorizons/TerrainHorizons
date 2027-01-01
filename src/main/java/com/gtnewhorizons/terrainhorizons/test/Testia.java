@@ -29,11 +29,9 @@ public class Testia {
      * @param builder The world provider builder being configured
      */
     public static void configureWorldProvider(WorldProviderBuilder builder) {
-        BlockMeta grass = new BlockMeta(Blocks.grass);
         BlockMeta cobblestone = new BlockMeta(Blocks.cobblestone);
         BlockMeta stone = new BlockMeta(Blocks.stone);
         BlockMeta snow = new BlockMeta(Blocks.snow);
-        BlockMeta dirt = new BlockMeta(Blocks.dirt);
         BlockMeta ice = new BlockMeta(Blocks.ice);
         BlockMeta gravel = new BlockMeta(Blocks.gravel);
         BlockMeta sand = new BlockMeta(Blocks.sand);

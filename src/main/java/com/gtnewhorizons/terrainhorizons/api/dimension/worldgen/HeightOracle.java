@@ -156,6 +156,7 @@ public final class HeightOracle {
         BiomeGenBase[] outBiomes, GeoRegion[] primaryRegions) {
         Arrays.fill(outSurfaceBlocks, null);
         Arrays.fill(outBiomes, null);
+        Arrays.fill(primaryRegions, null);
 
         // Fetch biomes
         for (int x = 0; x < CHUNK_WIDTH; x++) {
@@ -168,7 +169,7 @@ public final class HeightOracle {
         geoRegionDistributor.updateLocation(cx, cz);
         GeoRegionData geoRegionData = geoRegionDistributor.getLocalRegionData(cx, cz);
         GeoRegion[] regions = geoRegionData.regions();
-        System.arraycopy(geoRegionData.primaryRegions(), 0, primaryRegions, 0, CHUNK_WIDTH);
+        System.arraycopy(geoRegionData.primaryRegions(), 0, primaryRegions, 0, CHUNK_AREA);
 
         // Stack terrain features on top of each other
         for (int regionIndex = 0; regionIndex < regions.length; regionIndex++) {
