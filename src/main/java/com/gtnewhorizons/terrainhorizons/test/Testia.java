@@ -1,17 +1,17 @@
 package com.gtnewhorizons.terrainhorizons.test;
 
-import net.minecraft.init.Blocks;
-import net.minecraft.world.biome.BiomeGenBase;
-
 import com.gtnewhorizon.gtnhlib.util.data.BlockMeta;
 import com.gtnewhorizons.terrainhorizons.api.dimension.DimensionTH;
 import com.gtnewhorizons.terrainhorizons.api.dimension.biome.BiomeGenBuilder;
 import com.gtnewhorizons.terrainhorizons.api.dimension.biome.BiomeIdOffsetter;
+import com.gtnewhorizons.terrainhorizons.api.dimension.geology.GeoRegionBuilder;
 import com.gtnewhorizons.terrainhorizons.api.dimension.provider.WorldProviderBuilder;
 import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.BasicTerrain;
 import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.GeoRegionMatrixGenerator;
 import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.TerrainConfiguration;
 import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.modifier.TerrainModifier;
+import net.minecraft.init.Blocks;
+import net.minecraft.world.biome.BiomeGenBase;
 
 public class Testia {
 
@@ -191,13 +191,16 @@ public class Testia {
                 }
                 return ice;
             })
-            .fillerBlocks(height -> {
-                if (height <= -32) return anorthosite;
-                return andesite;
-            })
-            .terrain(terrainConfiguration)
-            .ocean(Blocks.water, Blocks.water, OCEAN_HEIGHT)
             .surfaceThickness(4)
+            .geoRegion(new GeoRegionBuilder()
+                .fillerBlocks(height -> {
+                    if (height <= -32) return anorthosite;
+                    return andesite;
+                })
+                .terrain(terrainConfiguration)
+                .ocean(Blocks.water, Blocks.water, OCEAN_HEIGHT)
+                .build()
+            )
             .build();
     }
 
@@ -211,14 +214,17 @@ public class Testia {
             .rainfall(0.99F)
             .topBlock(_ -> basalt)
             .soilBlock(_ -> basalt)
-            .fillerBlocks(height -> {
-                if (height <= -32) return gabbro;
-                return basalt;
-            })
-            .terrain(terrainConfiguration)
-            .ocean(Blocks.lava, basalt.getBlock(), OCEAN_HEIGHT)
-            .oceanCracks(0.3F, Blocks.air, 4)
             .surfaceThickness(4)
+            .geoRegion(new GeoRegionBuilder()
+                .fillerBlocks(height -> {
+                    if (height <= -32) return gabbro;
+                    return basalt;
+                })
+                .terrain(terrainConfiguration)
+                .ocean(Blocks.lava, basalt.getBlock(), OCEAN_HEIGHT)
+                .oceanCracks(0.3F, Blocks.air, 4)
+                .build()
+            )
             .build();
     }
 }

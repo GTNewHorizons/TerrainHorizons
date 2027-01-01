@@ -2,14 +2,10 @@ package com.gtnewhorizons.terrainhorizons.api.dimension.biome;
 
 import com.gtnewhorizon.gtnhlib.util.data.BlockMeta;
 import com.gtnewhorizon.gtnhlib.util.data.ImmutableBlockMeta;
-import com.gtnewhorizons.terrainhorizons.api.dimension.cave.CaveShape;
 import com.gtnewhorizons.terrainhorizons.api.dimension.geology.GeoRegion;
 import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.StratificationFunction;
-import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.TerrainConfiguration;
-import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.details.Terrain3D;
 import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.feature.SurfaceFeature;
 import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.feature.UndergroundFeature;
-import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
 import net.minecraft.world.biome.BiomeGenBase;
 
@@ -29,22 +25,12 @@ public class BiomeGenBuilder {
     BiomeGenBase.Height height = new BiomeGenBase.Height(0, 0);
     float temperature = 0.4F;
     float rainfall = 0.0F;
-    TerrainConfiguration terrain;
-    int oceanHeight = 0;
-    ImmutableBlockMeta oceanFiller = stone;
-    ImmutableBlockMeta oceanSurface = stone;
     List<SurfaceFeature> surfaceFeatures = new ArrayList<>();
     List<UndergroundFeature> undergroundFeatures = new ArrayList<>();
     StratificationFunction topBlocks;
     StratificationFunction soilBlocks;
     int surfaceThickness = 1;
     boolean enableRain = false;
-    ImmutableBlockMeta oceanCrackBlock;
-    float oceanCrackThickness;
-    int oceanCrackComplexity;
-    StratificationFunction fillerBlocks;
-    CaveShape caveShape;
-    Terrain3D terrain3d;
     GeoRegion geoRegion;
 
     List<BiomeGenBase.FlowerEntry> flowers = List.of();
@@ -129,44 +115,6 @@ public class BiomeGenBuilder {
         return this;
     }
 
-    public BiomeGenBuilder fillerBlocks(StratificationFunction fillerBlocks) {
-        this.fillerBlocks = fillerBlocks;
-        return this;
-    }
-
-    /**
-     * Sets the ocean for the biome
-     *
-     * @param oceanFiller  The filler block for the ocean to use (with meta)
-     * @param oceanSurface The surface block of the ocean (water, ice layer etc.) [with meta]
-     * @param oceanHeight  The height of the ocean (sea-level)
-     * @return Configured builder
-     */
-    public BiomeGenBuilder ocean(Block oceanFiller, Block oceanSurface, int oceanHeight) {
-        this.oceanFiller = new BlockMeta(oceanFiller);
-        this.oceanSurface = new BlockMeta(oceanSurface);
-        this.oceanHeight = oceanHeight;
-        return this;
-    }
-
-    public BiomeGenBuilder oceanCracks(float oceanCrackThickness, Block oceanCrackBlock, int oceanCrackComplexity) {
-        this.oceanCrackThickness = oceanCrackThickness;
-        this.oceanCrackBlock = new BlockMeta(oceanCrackBlock);
-        this.oceanCrackComplexity = oceanCrackComplexity;
-        return this;
-    }
-
-    /**
-     * Sets the required terrain configuration for the biome
-     *
-     * @param terrain The terrain configuration to use in the biome
-     * @return Configured builder
-     */
-    public BiomeGenBuilder terrain(TerrainConfiguration terrain) {
-        this.terrain = terrain;
-        return this;
-    }
-
     public BiomeGenBuilder surfaceFeature(SurfaceFeature feature) {
         surfaceFeatures.add(feature);
         return this;
@@ -174,11 +122,6 @@ public class BiomeGenBuilder {
 
     public BiomeGenBuilder undergroundFeature(UndergroundFeature feature) {
         undergroundFeatures.add(feature);
-        return this;
-    }
-
-    public BiomeGenBuilder caveShape(CaveShape caveShape) {
-        this.caveShape = caveShape;
         return this;
     }
 
