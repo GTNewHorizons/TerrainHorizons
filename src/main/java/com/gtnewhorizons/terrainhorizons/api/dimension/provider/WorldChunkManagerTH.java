@@ -1,10 +1,10 @@
 package com.gtnewhorizons.terrainhorizons.api.dimension.provider;
 
+import java.util.Random;
+
 import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraft.world.biome.WorldChunkManager;
 import net.minecraft.world.gen.NoiseGeneratorOctaves;
-
-import java.util.Random;
 
 /**
  * A specific implementation of the WorldChunkManager which uses a biome matrix

@@ -1,12 +1,13 @@
 package com.gtnewhorizons.terrainhorizons.api.dimension.geology;
 
+import net.minecraft.block.Block;
+
 import com.gtnewhorizon.gtnhlib.util.data.BlockMeta;
 import com.gtnewhorizon.gtnhlib.util.data.ImmutableBlockMeta;
 import com.gtnewhorizons.terrainhorizons.api.dimension.cave.CaveShape;
 import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.StratificationFunction;
 import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.TerrainConfiguration;
 import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.details.Terrain3D;
-import net.minecraft.block.Block;
 
 public class GeoRegionBuilder {
 

@@ -1,15 +1,12 @@
 package com.gtnewhorizons.terrainhorizons.api.dimension.provider;
 
-import com.cardinalstar.cubicchunks.api.worldgen.IWorldGenerator;
-import com.cardinalstar.cubicchunks.world.ICubicWorldProvider;
-import com.gtnewhorizons.terrainhorizons.api.dimension.DimensionTH;
-import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.BiomeMatrixGenerator;
-import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.ChunkProviderTH;
-import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.CubicChunkProviderTH;
-import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.pregen.GeoRegionDistributor;
-import cpw.mods.fml.common.Optional;
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.Consumer;
+import java.util.function.Supplier;
+
+import javax.annotation.Nullable;
+
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.util.ChunkCoordinates;
@@ -20,11 +17,17 @@ import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraft.world.chunk.IChunkProvider;
 import net.minecraftforge.client.IRenderHandler;
 
-import javax.annotation.Nullable;
-import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.function.Consumer;
-import java.util.function.Supplier;
+import com.cardinalstar.cubicchunks.api.worldgen.IWorldGenerator;
+import com.cardinalstar.cubicchunks.world.ICubicWorldProvider;
+import com.gtnewhorizons.terrainhorizons.api.dimension.DimensionTH;
+import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.BiomeMatrixGenerator;
+import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.ChunkProviderTH;
+import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.CubicChunkProviderTH;
+import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.pregen.GeoRegionDistributor;
+
+import cpw.mods.fml.common.Optional;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 
 /**
  * An abstract version of the WorldProvider to be used on Galaxia Planets

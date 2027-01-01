@@ -1,8 +1,8 @@
 package com.gtnewhorizons.terrainhorizons.api.dimension.worldgen;
 
-import net.minecraft.world.biome.BiomeGenBase;
-
 import java.util.HashMap;
+
+import net.minecraft.world.biome.BiomeGenBase;
 
 /**
  * Creates a biome matrix using a character matrix like a shaped crafting recipe

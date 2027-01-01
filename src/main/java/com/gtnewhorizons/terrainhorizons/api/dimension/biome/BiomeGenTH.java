@@ -1,12 +1,14 @@
 package com.gtnewhorizons.terrainhorizons.api.dimension.biome;
 
+import java.util.List;
+
+import net.minecraft.world.biome.BiomeGenBase;
+
 import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.StratificationFunction;
 import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.feature.SurfaceFeature;
 import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.feature.UndergroundFeature;
-import lombok.Getter;
-import net.minecraft.world.biome.BiomeGenBase;
 
-import java.util.List;
+import lombok.Getter;
 
 /**
  * The class holding all generation fields for Biome generation
