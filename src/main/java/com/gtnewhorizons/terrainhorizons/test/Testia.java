@@ -5,12 +5,15 @@ import com.gtnewhorizons.terrainhorizons.api.dimension.DimensionTH;
 import com.gtnewhorizons.terrainhorizons.api.dimension.biome.BiomeGenBuilder;
 import com.gtnewhorizons.terrainhorizons.api.dimension.biome.BiomeIdOffsetter;
 import com.gtnewhorizons.terrainhorizons.api.dimension.cave.CaveShapeCracks;
+import com.gtnewhorizons.terrainhorizons.api.dimension.geology.GeoRegion;
 import com.gtnewhorizons.terrainhorizons.api.dimension.geology.GeoRegionBuilder;
 import com.gtnewhorizons.terrainhorizons.api.dimension.provider.WorldProviderBuilder;
 import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.BasicTerrain;
-import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.GeoRegionMatrixGenerator;
+import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.BiomeMatrixGenerator;
+import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.StratificationFunction;
 import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.TerrainConfiguration;
 import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.modifier.TerrainModifier;
+import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.pregen.TestiaGeoRegionDistributor;
 import net.minecraft.init.Blocks;
 import net.minecraft.world.biome.BiomeGenBase;
 
@@ -26,16 +29,23 @@ public class Testia {
      * @param builder The world provider builder being configured
      */
     public static void configureWorldProvider(WorldProviderBuilder builder) {
-        BiomeGenBase border = createLavaGeoRegion(
-            "Testia Lava Ocean Edge",
+        BlockMeta grass = new BlockMeta(Blocks.grass);
+        BlockMeta cobblestone = new BlockMeta(Blocks.cobblestone);
+        BlockMeta stone = new BlockMeta(Blocks.stone);
+        BlockMeta snow = new BlockMeta(Blocks.snow);
+        BlockMeta dirt = new BlockMeta(Blocks.dirt);
+        BlockMeta ice = new BlockMeta(Blocks.ice);
+        BlockMeta gravel = new BlockMeta(Blocks.gravel);
+        BlockMeta sand = new BlockMeta(Blocks.sand);
+        BlockMeta sandstone = new BlockMeta(Blocks.sandstone);
+        GeoRegion border = createLavaGeoRegion(
             TerrainConfiguration.builder()
                 .feature(BasicTerrain.MOUNTAIN_RANGES)
                 .width(4)
                 .height(32)
                 .endFeature()
                 .build());
-        BiomeGenBase volcanoes = createLavaGeoRegion(
-            "Testia Volcanoes",
+        GeoRegion volcanoes = createLavaGeoRegion(
             TerrainConfiguration.builder()
                 .feature(BasicTerrain.BASE_HEIGHT)
                 .height(-32)
@@ -59,8 +69,7 @@ public class Testia {
                     TerrainModifier.WEIRDNESS.maximum)
                 .endFeature()
                 .build());
-        BiomeGenBase highlands = createLandGeoRegion(
-            "Testia Highlands",
+        GeoRegion highlands = createLandGeoRegion(
             TerrainConfiguration.builder()
                 .feature(BasicTerrain.BASE_HEIGHT)
                 .height(8)
@@ -98,8 +107,7 @@ public class Testia {
                     TerrainModifier.WEIRDNESS.maximum)
                 .endFeature()
                 .build());
-        BiomeGenBase lowlands = createLandGeoRegion(
-            "Testia Lowlands",
+        GeoRegion lowlands = createLandGeoRegion(
             TerrainConfiguration.builder()
                 .feature(BasicTerrain.BASE_HEIGHT)
                 .height(-40)
@@ -133,29 +141,73 @@ public class Testia {
                     TerrainModifier.WEIRDNESS.maximum)
                 .endFeature()
                 .build());
+        BiomeGenBase desert = createBiome("Testia Desert",
+            height -> {
+                if (height < 0) {
+                    return gravel;
+                } else if (height < 64) {
+                    return sand;
+                } else if (height < 128) {
+                    return cobblestone;
+                }
+                return stone;
+            },
+            height -> {
+                if (height < 0) {
+                    return gravel;
+                } else if (height < 64) {
+                    return sandstone;
+                } else if (height < 128) {
+                    return cobblestone;
+                }
+                return stone;
+            });
+        BiomeGenBase iceDesert = createBiome("Testia Ice Desert",
+            height -> {
+                if (height < 0) {
+                    return gravel;
+                } else if (height < 4) {
+                    return sand;
+                } else if (height < 128) {
+                    return snow;
+                }
+                return ice;
+            },
+            height -> {
+                if (height < 0) {
+                    return gravel;
+                } else if (height < 4) {
+                    return sandstone;
+                } else if (height < 64) {
+                    return snow;
+                }
+                return ice;
+            });
         builder.sky(true)
             .fog(0.4, 0.4, 0.4)
             .skyColor(0.3, 0.5, 0.5f)
             .avgGround(0)
-            // Geologic Region matrix
-            .geoRegionMatrix(
-                new GeoRegionMatrixGenerator(new String[] { "LLLLLLLL", "LLLLLLLL", "LLHHHHHH", "LLHHHHHH", "LLHHHBHH", "LLHHBVBH", "LLHHHBHH", "LLHHHHHH" })
-                    .addBiomeEntry('H', highlands)
-                    .addBiomeEntry('B', border)
-                    .addBiomeEntry('V', volcanoes)
-                    .addBiomeEntry('L', lowlands))
+            // Biome matrix
+            .biomeMatrix(
+                new BiomeMatrixGenerator(new String[] { "JSD", "FPM", "TUI"})
+                    .addBiomeEntry('J', createGrassyBiome("Testia Jungle"))
+                    .addBiomeEntry('S', createGrassyBiome("Testia Savanna"))
+                    .addBiomeEntry('D', desert)
+                    .addBiomeEntry('F', createGrassyBiome("Testia Forest"))
+                    .addBiomeEntry('P', createGrassyBiome("Testia Plains"))
+                    .addBiomeEntry('M', createGrassyBiome("Testia Steppe"))
+                    .addBiomeEntry('T', createColdBiome("Testia Taiga"))
+                    .addBiomeEntry('U', createColdBiome("Testia Tundra"))
+                    .addBiomeEntry('I', iceDesert))
+            // Geologic region distributor
+            .geoRegionDistributor(new TestiaGeoRegionDistributor(new GeoRegion[]{
+                volcanoes, border, lowlands, highlands
+            }))
             // Finish
             .build(new DimensionTH(2, "Testia", "terrainhorizons.dimension.testia"));
     }
 
-    /**
-     * Creates a biome generator with specific requirements
-     *
-     * @return The BiomeGenBase used to generated biomes of that type
-     */
-    protected static BiomeGenBase createLandGeoRegion(String name, TerrainConfiguration terrainConfiguration) {
-        BlockMeta andesite = new BlockMeta(Blocks.stone);
-        BlockMeta anorthosite = new BlockMeta(Blocks.iron_ore);
+    protected static BiomeGenBase createColdBiome(String name) {
         BlockMeta grass = new BlockMeta(Blocks.grass);
         BlockMeta snow = new BlockMeta(Blocks.snow);
         BlockMeta dirt = new BlockMeta(Blocks.dirt);
@@ -163,11 +215,74 @@ public class Testia {
         BlockMeta gravel = new BlockMeta(Blocks.gravel);
         BlockMeta sand = new BlockMeta(Blocks.sand);
         BlockMeta sandstone = new BlockMeta(Blocks.sandstone);
+        return createBiome(name, height -> {
+            if (height < 0) {
+                return gravel;
+            } else if (height < 4) {
+                return sand;
+            } else if (height < 32) {
+                return grass;
+            } else if (height < 128) {
+                return snow;
+            }
+            return ice;
+        }, height -> {
+            if (height < 0) {
+                return gravel;
+            } else if (height < 4) {
+                return sandstone;
+            } else if (height < 32) {
+                return dirt;
+            } else if (height < 128) {
+                return snow;
+            }
+            return ice;
+        });
+    }
 
-        return new BiomeGenBuilder(BiomeIdOffsetter.getBiomeId()).name(name)
-            .height(0.1F, 0.11F)
-            .temperature(0.4F)
-            .rainfall(0.99F)
+    protected static BiomeGenBase createGrassyBiome(String name) {
+        BlockMeta grass = new BlockMeta(Blocks.grass);
+        BlockMeta snow = new BlockMeta(Blocks.snow);
+        BlockMeta dirt = new BlockMeta(Blocks.dirt);
+        BlockMeta ice = new BlockMeta(Blocks.ice);
+        BlockMeta gravel = new BlockMeta(Blocks.gravel);
+        BlockMeta sand = new BlockMeta(Blocks.sand);
+        BlockMeta sandstone = new BlockMeta(Blocks.sandstone);
+        return createBiome(name, height -> {
+            if (height < 0) {
+                return gravel;
+            } else if (height < 4) {
+                return sand;
+            } else if (height < 64) {
+                return grass;
+            } else if (height < 128) {
+                return snow;
+            }
+            return ice;
+        }, height -> {
+            if (height < 0) {
+                return gravel;
+            } else if (height < 4) {
+                return sandstone;
+            } else if (height < 64) {
+                return dirt;
+            } else if (height < 128) {
+                return snow;
+            }
+            return ice;
+        });
+    }
+
+    protected static BiomeGenBase createBiome(String name, StratificationFunction topBlock, StratificationFunction soilBlock) {
+        BlockMeta grass = new BlockMeta(Blocks.grass);
+        BlockMeta snow = new BlockMeta(Blocks.snow);
+        BlockMeta dirt = new BlockMeta(Blocks.dirt);
+        BlockMeta ice = new BlockMeta(Blocks.ice);
+        BlockMeta gravel = new BlockMeta(Blocks.gravel);
+        BlockMeta sand = new BlockMeta(Blocks.sand);
+        BlockMeta sandstone = new BlockMeta(Blocks.sandstone);
+        return new BiomeGenBuilder(BiomeIdOffsetter.getBiomeId())
+            .name(name)
             .topBlock(height -> {
                 if (height < 0) {
                     return gravel;
@@ -192,41 +307,40 @@ public class Testia {
                 }
                 return ice;
             })
-            .surfaceThickness(4)
-            .geoRegion(new GeoRegionBuilder()
-                .fillerBlocks(height -> {
-                    if (height <= -32) return anorthosite;
-                    return andesite;
-                })
-                .terrain(terrainConfiguration)
-                .ocean(Blocks.water, Blocks.water, OCEAN_HEIGHT)
-                .caveShape(new CaveShapeCracks(128, -64))
-                .build()
-            )
             .build();
     }
 
-    protected static BiomeGenBase createLavaGeoRegion(String name, TerrainConfiguration terrainConfiguration) {
+    /**
+     * Creates a biome generator with specific requirements
+     *
+     * @return The BiomeGenBase used to generated biomes of that type
+     */
+    protected static GeoRegion createLandGeoRegion(TerrainConfiguration terrainConfiguration) {
+        BlockMeta andesite = new BlockMeta(Blocks.stone);
+        BlockMeta anorthosite = new BlockMeta(Blocks.iron_ore);
+
+        return new GeoRegionBuilder().fillerBlocks(height -> {
+                if (height <= -32) return anorthosite;
+                return andesite;
+            })
+            .terrain(terrainConfiguration)
+            .ocean(Blocks.water, Blocks.water, OCEAN_HEIGHT)
+            .caveShape(new CaveShapeCracks(128, -64))
+            .build();
+    }
+
+    protected static GeoRegion createLavaGeoRegion(TerrainConfiguration terrainConfiguration) {
         BlockMeta basalt = new BlockMeta(Blocks.obsidian);
         BlockMeta gabbro = new BlockMeta(Blocks.stone);
 
-        return new BiomeGenBuilder(BiomeIdOffsetter.getBiomeId()).name(name)
-            .height(0.1F, 0.11F)
-            .temperature(0.4F)
-            .rainfall(0.99F)
-            .topBlock(_ -> basalt)
-            .soilBlock(_ -> basalt)
-            .surfaceThickness(4)
-            .geoRegion(new GeoRegionBuilder()
-                .fillerBlocks(height -> {
-                    if (height <= -32) return gabbro;
-                    return basalt;
-                })
-                .terrain(terrainConfiguration)
-                .ocean(Blocks.lava, basalt.getBlock(), OCEAN_HEIGHT)
-                .oceanCracks(0.3F, Blocks.air, 4)
-                .build()
-            )
+        return new GeoRegionBuilder()
+            .fillerBlocks(height -> {
+                if (height <= -32) return gabbro;
+                return basalt;
+            })
+            .terrain(terrainConfiguration)
+            .ocean(Blocks.lava, basalt.getBlock(), OCEAN_HEIGHT)
+            .oceanCracks(0.3F, Blocks.air, 4)
             .build();
     }
 }

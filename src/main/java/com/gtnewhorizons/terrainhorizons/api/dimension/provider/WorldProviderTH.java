@@ -3,9 +3,9 @@ package com.gtnewhorizons.terrainhorizons.api.dimension.provider;
 import com.cardinalstar.cubicchunks.api.worldgen.IWorldGenerator;
 import com.cardinalstar.cubicchunks.world.ICubicWorldProvider;
 import com.gtnewhorizons.terrainhorizons.api.dimension.DimensionTH;
+import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.BiomeMatrixGenerator;
 import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.ChunkProviderTH;
 import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.CubicChunkProviderTH;
-import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.GeoRegionMatrixGenerator;
 import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.pregen.GeoRegionDistributor;
 import cpw.mods.fml.common.Optional;
 import cpw.mods.fml.relauncher.Side;
@@ -159,8 +159,8 @@ public class WorldProviderTH extends WorldProvider implements ICubicWorldProvide
         biomes[x][z] = biome;
     }
 
-    public void addBiomeMatrix(GeoRegionMatrixGenerator geoRegionMatrixGenerator) {
-        biomes = geoRegionMatrixGenerator.createBiomeMatrix();
+    public void addBiomeMatrix(BiomeMatrixGenerator biomeMatrixGenerator) {
+        biomes = biomeMatrixGenerator.createBiomeMatrix();
     }
 
     /**

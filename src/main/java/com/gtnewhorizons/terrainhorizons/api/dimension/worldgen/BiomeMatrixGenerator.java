@@ -1,13 +1,13 @@
 package com.gtnewhorizons.terrainhorizons.api.dimension.worldgen;
 
-import java.util.HashMap;
-
 import net.minecraft.world.biome.BiomeGenBase;
+
+import java.util.HashMap;
 
 /**
  * Creates a biome matrix using a character matrix like a shaped crafting recipe
  */
-public class GeoRegionMatrixGenerator {
+public class BiomeMatrixGenerator {
 
     private final String[] characterMatrix;
     private final HashMap<Character, BiomeGenBase> biomeEntries = new HashMap<>();
@@ -17,7 +17,7 @@ public class GeoRegionMatrixGenerator {
      *
      * @param characterMatrix Character matrix to parse into biomes
      */
-    public GeoRegionMatrixGenerator(String[] characterMatrix) {
+    public BiomeMatrixGenerator(String[] characterMatrix) {
         this.characterMatrix = characterMatrix;
     }
 
@@ -28,7 +28,7 @@ public class GeoRegionMatrixGenerator {
      * @param biome Biome to be assigned
      * @return The object (this is a builder method)
      */
-    public GeoRegionMatrixGenerator addBiomeEntry(Character key, BiomeGenBase biome) {
+    public BiomeMatrixGenerator addBiomeEntry(Character key, BiomeGenBase biome) {
         biomeEntries.put(key, biome);
         return this;
     }

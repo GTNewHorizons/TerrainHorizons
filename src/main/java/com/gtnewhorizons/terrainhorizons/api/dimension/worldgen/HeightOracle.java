@@ -62,6 +62,7 @@ public final class HeightOracle {
         public double heightMin, heightMax;
         public final ImmutableBlockMeta[] surfaceBlocks = new ImmutableBlockMeta[CHUNK_AREA];
         public final BiomeGenBase[] biomes = new BiomeGenBase[CHUNK_AREA];
+        public final GeoRegion[] primaryRegions = new GeoRegion[CHUNK_AREA];
     }
 
     public ChunkData getOrCompute(int cx, int cz) {
@@ -71,7 +72,7 @@ public final class HeightOracle {
 
         data = new ChunkData();
 
-        this.computeChunkData(cx, cz, data.heightmap, data.surfaceBlocks, data.biomes);
+        this.computeChunkData(cx, cz, data.heightmap, data.surfaceBlocks, data.biomes, data.primaryRegions);
 
         data.heightMin = Double.MAX_VALUE;
         data.heightMax = Double.MIN_VALUE;
@@ -98,13 +99,10 @@ public final class HeightOracle {
         int local = (worldX & 15) + ((worldZ & 15) << 4);
         int h = (int) data.heightmap[local];
         if (worldY < h) return false;
-        BiomeGenBase b = data.biomes[local];
-        if (b instanceof BiomeGenTH bgs) {
-            GeoRegion geoRegion = bgs.getGeoRegion();
-            if (geoRegion != null) {
-                int oceanHeight = geoRegion.oceanHeight();
-                if (worldY <= oceanHeight) return false;
-            }
+        GeoRegion geoRegion = data.primaryRegions[local];
+        if (geoRegion != null) {
+            int oceanHeight = geoRegion.oceanHeight();
+            if (worldY <= oceanHeight) return false;
         }
         return true;
     }
@@ -117,6 +115,7 @@ public final class HeightOracle {
         int local = (worldX & 15) + ((worldZ & 15) << 4);
         int h = (int) data.heightmap[local];
         BiomeGenBase b = data.biomes[local];
+        GeoRegion geoRegion = data.primaryRegions[local];
         if (worldY < h) {
             if (worldY == h - 1) {
                 ImmutableBlockMeta surf = data.surfaceBlocks[local];
@@ -128,21 +127,15 @@ public final class HeightOracle {
                 }
                 return STONE;
             }
-            if (b instanceof BiomeGenTH bgs) {
-                GeoRegion geoRegion = bgs.getGeoRegion();
-                if (geoRegion != null) {
-                    return geoRegion.fillerBlocks()
-                        .getStrataBlock(worldY);
-                }
+            if (geoRegion != null) {
+                return geoRegion.fillerBlocks()
+                    .getStrataBlock(worldY);
             }
             return STONE;
         }
-        if (b instanceof BiomeGenTH bgs) {
-            GeoRegion geoRegion = bgs.getGeoRegion();
-            if (geoRegion != null) {
-                int oceanHeight = geoRegion.oceanHeight();
-                if (worldY <= oceanHeight) return geoRegion.oceanFiller();
-            }
+        if (geoRegion != null) {
+            int oceanHeight = geoRegion.oceanHeight();
+            if (worldY <= oceanHeight) return geoRegion.oceanFiller();
         }
         return AIR;
     }
@@ -160,19 +153,24 @@ public final class HeightOracle {
     }
 
     public void computeChunkData(int cx, int cz, double[] outHeightMap, ImmutableBlockMeta[] outSurfaceBlocks,
-        BiomeGenBase[] outBiomes) {
+        BiomeGenBase[] outBiomes, GeoRegion[] primaryRegions) {
         Arrays.fill(outSurfaceBlocks, null);
         Arrays.fill(outBiomes, null);
 
+        // Fetch biomes
         for (int x = 0; x < CHUNK_WIDTH; x++) {
             for (int z = 0; z < CHUNK_WIDTH; z++) {
                 outBiomes[x + (z << 4)] = wcm.getBiomeGenAt(cx << 4 + x, cz << 4 + z);
             }
         }
 
+        // Grab geologic region data
         geoRegionDistributor.updateLocation(cx, cz);
         GeoRegionData geoRegionData = geoRegionDistributor.getLocalRegionData(cx, cz);
         GeoRegion[] regions = geoRegionData.regions();
+        System.arraycopy(geoRegionData.primaryRegions(), 0, primaryRegions, 0, CHUNK_WIDTH);
+
+        // Stack terrain features on top of each other
         for (int regionIndex = 0; regionIndex < regions.length; regionIndex++) {
             double[] terrainRelevance = geoRegionData.significances()[regionIndex];
             GeoRegion geoRegion = regions[regionIndex];

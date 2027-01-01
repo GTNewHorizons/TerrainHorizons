@@ -76,7 +76,6 @@ public class CubicChunkProviderTH implements IWorldGenerator, THPlanetGenerator 
     private static final DefaultBlockPalette DEFAULT_PALETTE = new DefaultBlockPalette();
     private static final GeoRegion DEFAULT_REGION = new GeoRegion(_ -> new BlockMeta(Blocks.stone), TerrainConfiguration.builder().build(), null,
         0, new BlockMeta(Blocks.water), new BlockMeta(Blocks.water), null, 0, 0, null);
-
     private static final ImmutableBlockMeta AIR = new BlockMeta(Blocks.air);
 
     @Getter
@@ -185,30 +184,30 @@ public class CubicChunkProviderTH implements IWorldGenerator, THPlanetGenerator 
             }
         }
 
-        GeoRegion geoRegion = DEFAULT_REGION;
+        GeoRegion geoRegion;
         for (int localX = 0; localX < CHUNK_WIDTH; localX++) {
             for (int localZ = 0; localZ < CHUNK_WIDTH; localZ++) {
                 BiomeGenBase localBiome = data.biomes[localX + localZ * CHUNK_WIDTH];
+
+                // Process geologic region data
+                geoRegion = data.primaryRegions[localX + localZ * CHUNK_WIDTH];
+                if (geoRegion == null) {
+                    geoRegion = DEFAULT_REGION;
+                }
+                Terrain3D replacement3d = geoRegion.terrain3d();
+                if (crustCaves == null || !crustCaves.equals(geoRegion.caveShape())) {
+                    crustCaves = geoRegion.caveShape();
+                }
+                if (terrain3d == null && replacement3d != null || replacement3d == null && terrain3d != null
+                    || replacement3d != null && !replacement3d.equals(terrain3d)) {
+                    terrain3d = replacement3d;
+                }
 
                 BiomeBlockPalette palette = DEFAULT_PALETTE;
 
                 // Check if the biome is a TerrainHorizons biome and specify additional biome content
                 if (localBiome instanceof BiomeGenTH thBiome) {
                     palette = thBiome;
-                    geoRegion = thBiome.getGeoRegion();
-                    if (geoRegion == null) {
-                        geoRegion = DEFAULT_REGION;
-                    }
-
-                    Terrain3D biome3d = geoRegion.terrain3d();
-
-                    if (crustCaves == null || !crustCaves.equals(geoRegion.caveShape())) {
-                        crustCaves = geoRegion.caveShape();
-                    }
-                    if (terrain3d == null && biome3d != null || biome3d == null && terrain3d != null
-                        || biome3d != null && !biome3d.equals(terrain3d)) {
-                        terrain3d = biome3d;
-                    }
                 }
 
                 int terrainHeight = Math.max(UPPER_MANTLE_CEILING, (int) data.heightmap[localX + (localZ << 4)]);

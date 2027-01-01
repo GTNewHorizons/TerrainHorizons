@@ -168,26 +168,26 @@ public class ChunkProviderTH implements IChunkProvider, THPlanetGenerator {
             System.out.println("Time for creating default variables: " + (defaultVariableTime));
         }
 
-        GeoRegion geoRegion = DEFAULT_REGION;
+        GeoRegion geoRegion;
         for (int localX = 0; localX < CHUNK_WIDTH; localX++) {
             for (int localZ = 0; localZ < CHUNK_WIDTH; localZ++) {
                 long assignmentTimeStart = 0;
                 if (showDebug) assignmentTimeStart = System.nanoTime();
 
-                BiomeGenBase localBiome = data.biomes[localX + localZ * CHUNK_WIDTH];
+                geoRegion = data.primaryRegions[localX + localZ * CHUNK_WIDTH];
+                if (geoRegion == null) {
+                    geoRegion = DEFAULT_REGION;
+                }
 
+                if (caveShape == null || !caveShape.equals(geoRegion.caveShape())) {
+                    caveShape = geoRegion.caveShape();
+                }
+
+                BiomeGenBase localBiome = data.biomes[localX + localZ * CHUNK_WIDTH];
                 BiomeBlockPalette palette = DEFAULT_PALETTE;
 
                 if (localBiome instanceof BiomeGenTH spaceBiome) {
                     palette = spaceBiome;
-                    geoRegion = spaceBiome.getGeoRegion();
-                    if (geoRegion == null) {
-                        geoRegion = DEFAULT_REGION;
-                    }
-
-                    if (caveShape == null || !caveShape.equals(geoRegion.caveShape())) {
-                        caveShape = geoRegion.caveShape();
-                    }
                 }
 
                 if (showDebug) assignmentTime += System.nanoTime() - assignmentTimeStart;

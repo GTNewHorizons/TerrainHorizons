@@ -1,16 +1,14 @@
 package com.gtnewhorizons.terrainhorizons.api.dimension.provider;
 
-import java.util.function.Supplier;
-
 import com.gtnewhorizons.terrainhorizons.api.dimension.DimensionTH;
-import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.GeoRegionMatrixGenerator;
+import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.BiomeMatrixGenerator;
+import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.pregen.GeoRegionDistributor;
 import net.minecraft.util.Vec3;
 import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraft.world.chunk.IChunkProvider;
 import net.minecraftforge.client.IRenderHandler;
 
-import com.gtnewhorizons.terrainhorizons.api.dimension.DimensionTH;
-import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.GeoRegionMatrixGenerator;
+import java.util.function.Supplier;
 
 /**
  * A builder class to generate a world provider with configuration
@@ -107,8 +105,8 @@ public class WorldProviderBuilder {
         return this;
     }
 
-    public WorldProviderBuilder geoRegionMatrix(GeoRegionMatrixGenerator geoRegionMatrixGenerator) {
-        provider.addBiomeMatrix(geoRegionMatrixGenerator);
+    public WorldProviderBuilder biomeMatrix(BiomeMatrixGenerator biomeMatrixGenerator) {
+        provider.addBiomeMatrix(biomeMatrixGenerator);
         return this;
     }
 
@@ -307,6 +305,16 @@ public class WorldProviderBuilder {
      */
     public WorldProviderBuilder weatherRenderer(IRenderHandler renderer) {
         provider.weatherRenderer = renderer;
+        return this;
+    }
+
+    /**
+     * Assigns the distributor responsible for geologic regions
+     * @param distributor The geologic region distributor
+     * @return Configured builder
+     */
+    public WorldProviderBuilder geoRegionDistributor(GeoRegionDistributor distributor) {
+        provider.geoRegionDistributor = distributor;
         return this;
     }
 
