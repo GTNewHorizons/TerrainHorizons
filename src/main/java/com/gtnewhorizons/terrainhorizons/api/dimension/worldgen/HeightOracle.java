@@ -160,7 +160,7 @@ public final class HeightOracle {
         // Fetch biomes
         for (int x = 0; x < CHUNK_WIDTH; x++) {
             for (int z = 0; z < CHUNK_WIDTH; z++) {
-                outBiomes[x + (z << 4)] = wcm.getBiomeGenAt(cx << 4 + x, cz << 4 + z);
+                outBiomes[x + (z << 4)] = wcm.getBiomeGenAt((cx << 4) + x, (cz << 4) + z);
             }
         }
 

@@ -7,7 +7,7 @@ import net.minecraft.world.gen.NoiseGeneratorOctaves;
 import java.util.Random;
 
 /**
- * A specific implementation of the WorldChunkManager to be used on Galaxia planets
+ * A specific implementation of the WorldChunkManager which uses a biome matrix
  */
 public class WorldChunkManagerTH extends WorldChunkManager {
 
@@ -55,7 +55,7 @@ public class WorldChunkManagerTH extends WorldChunkManager {
      *
      * @param x The checked x coordinate
      * @param z The checked z coordinate
-     * @return The BiomeGenBase at that coordinate point on planet
+     * @return Biome at the given coordinates
      */
     public BiomeGenBase getBiomeGenAt(int x, int z) {
         if (!(cacheCreated && x == cacheX && z == cacheZ)) {

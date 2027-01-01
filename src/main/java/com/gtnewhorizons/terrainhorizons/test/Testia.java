@@ -161,7 +161,7 @@ public class Testia {
                     return cobblestone;
                 }
                 return stone;
-            });
+            }, 1, 0);
         BiomeGenBase iceDesert = createBiome("Testia Ice Desert",
             height -> {
                 if (height < 0) {
@@ -182,7 +182,7 @@ public class Testia {
                     return snow;
                 }
                 return ice;
-            });
+            }, 0, 0);
         builder.sky(true)
             .fog(0.4, 0.4, 0.4)
             .skyColor(0.3, 0.5, 0.5f)
@@ -190,14 +190,14 @@ public class Testia {
             // Biome matrix
             .biomeMatrix(
                 new BiomeMatrixGenerator(new String[] { "JSD", "FPM", "TUI"})
-                    .addBiomeEntry('J', createGrassyBiome("Testia Jungle"))
-                    .addBiomeEntry('S', createGrassyBiome("Testia Savanna"))
+                    .addBiomeEntry('J', createGrassyBiome("Testia Jungle", 1, 1))
+                    .addBiomeEntry('S', createGrassyBiome("Testia Savanna", 1, 0.5F))
                     .addBiomeEntry('D', desert)
-                    .addBiomeEntry('F', createGrassyBiome("Testia Forest"))
-                    .addBiomeEntry('P', createGrassyBiome("Testia Plains"))
-                    .addBiomeEntry('M', createGrassyBiome("Testia Steppe"))
-                    .addBiomeEntry('T', createColdBiome("Testia Taiga"))
-                    .addBiomeEntry('U', createColdBiome("Testia Tundra"))
+                    .addBiomeEntry('F', createGrassyBiome("Testia Forest", 0.5F, 1))
+                    .addBiomeEntry('P', createGrassyBiome("Testia Plains", 0.5F, 0.5F))
+                    .addBiomeEntry('M', createGrassyBiome("Testia Steppe", 0.5F, 0))
+                    .addBiomeEntry('T', createColdBiome("Testia Taiga", 0, 1))
+                    .addBiomeEntry('U', createColdBiome("Testia Tundra", 0, 0.5F))
                     .addBiomeEntry('I', iceDesert))
             // Geologic region distributor
             .geoRegionDistributor(new TestiaGeoRegionDistributor(new GeoRegion[]{
@@ -207,7 +207,7 @@ public class Testia {
             .build(new DimensionTH(2, "Testia", "terrainhorizons.dimension.testia"));
     }
 
-    protected static BiomeGenBase createColdBiome(String name) {
+    protected static BiomeGenBase createColdBiome(String name, float temperature, float rainfall) {
         BlockMeta grass = new BlockMeta(Blocks.grass);
         BlockMeta snow = new BlockMeta(Blocks.snow);
         BlockMeta dirt = new BlockMeta(Blocks.dirt);
@@ -237,10 +237,10 @@ public class Testia {
                 return snow;
             }
             return ice;
-        });
+        }, temperature, rainfall);
     }
 
-    protected static BiomeGenBase createGrassyBiome(String name) {
+    protected static BiomeGenBase createGrassyBiome(String name, float temperature, float rainfall) {
         BlockMeta grass = new BlockMeta(Blocks.grass);
         BlockMeta snow = new BlockMeta(Blocks.snow);
         BlockMeta dirt = new BlockMeta(Blocks.dirt);
@@ -270,43 +270,16 @@ public class Testia {
                 return snow;
             }
             return ice;
-        });
+        }, temperature, rainfall);
     }
 
-    protected static BiomeGenBase createBiome(String name, StratificationFunction topBlock, StratificationFunction soilBlock) {
-        BlockMeta grass = new BlockMeta(Blocks.grass);
-        BlockMeta snow = new BlockMeta(Blocks.snow);
-        BlockMeta dirt = new BlockMeta(Blocks.dirt);
-        BlockMeta ice = new BlockMeta(Blocks.ice);
-        BlockMeta gravel = new BlockMeta(Blocks.gravel);
-        BlockMeta sand = new BlockMeta(Blocks.sand);
-        BlockMeta sandstone = new BlockMeta(Blocks.sandstone);
+    protected static BiomeGenBase createBiome(String name, StratificationFunction topBlock, StratificationFunction soilBlock, float temperature, float rainfall) {
         return new BiomeGenBuilder(BiomeIdOffsetter.getBiomeId())
             .name(name)
-            .topBlock(height -> {
-                if (height < 0) {
-                    return gravel;
-                } else if (height < 4) {
-                    return sand;
-                } else if (height < 64) {
-                    return grass;
-                } else if (height < 128) {
-                    return snow;
-                }
-                return ice;
-            })
-            .soilBlock(height -> {
-                if (height < 0) {
-                    return gravel;
-                } else if (height < 4) {
-                    return sandstone;
-                } else if (height < 64) {
-                    return dirt;
-                } else if (height < 128) {
-                    return snow;
-                }
-                return ice;
-            })
+            .topBlock(topBlock)
+            .soilBlock(soilBlock)
+            .temperature(temperature)
+            .rainfall(rainfall)
             .build();
     }
 
