@@ -30,6 +30,7 @@ import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.noise.NoiseSampl
 import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.noise.NormalizedSampler;
 import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.noise.OctavesSampler;
 import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.noise.ScaledSampler;
+import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.pregen.GeoRegionDistributor;
 import lombok.Getter;
 import net.minecraft.block.Block;
 import net.minecraft.entity.EnumCreatureType;
@@ -91,12 +92,12 @@ public class CubicChunkProviderTH implements IWorldGenerator, THPlanetGenerator 
 
     public record DeferredWrite(int x, int y, int z, Block block, int meta) {}
 
-    public CubicChunkProviderTH(World world, DimensionTH dimension) {
+    public CubicChunkProviderTH(World world, DimensionTH dimension, GeoRegionDistributor geoRegionDistributor) {
         ((ICubicWorldInternal) world).setHeightBounds(WORLD_DEPTH_LIMIT, WORLD_HEIGHT_LIMIT);
         this.dimension = dimension;
         this.worldObj = world;
         this.modifierHandler = new ModifierHandler(world);
-        this.heightOracle = new HeightOracle(world, dimension, false, modifierHandler);
+        this.heightOracle = new HeightOracle(world, dimension, false, modifierHandler, geoRegionDistributor);
 
         this.rand = new StdLCG(world.getSeed());
         this.crackNoise1 = new NormalizedSampler(new ScaledSampler(new OctavesSampler(rand, 2), 0.05));

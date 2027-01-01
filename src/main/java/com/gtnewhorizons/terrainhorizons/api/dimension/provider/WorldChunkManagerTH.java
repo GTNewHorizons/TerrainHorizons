@@ -1,10 +1,10 @@
 package com.gtnewhorizons.terrainhorizons.api.dimension.provider;
 
-import java.util.Random;
-
 import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraft.world.biome.WorldChunkManager;
 import net.minecraft.world.gen.NoiseGeneratorOctaves;
+
+import java.util.Random;
 
 /**
  * A specific implementation of the WorldChunkManager to be used on Galaxia planets
@@ -131,60 +131,6 @@ public class WorldChunkManagerTH extends WorldChunkManager {
         out[1] = biomeGeneratorMatrix[adjacentIndexX][cacheBiomeIndexZ];
         out[2] = biomeGeneratorMatrix[cacheBiomeIndexX][adjacentIndexZ];
         out[3] = biomeGeneratorMatrix[adjacentIndexX][adjacentIndexZ];
-    }
-
-    /**
-     * Calculates the significance of the terrain features for adjacent biomes
-     *
-     * @param divergence Width of the blending area
-     * @return Significance values for main biome and three corner biomes
-     */
-    public double[] getLocalBiomeSignificance(double divergence) {
-        double[] out = new double[4];
-        getLocalBiomeSignificance(divergence, out);
-        return out;
-    }
-
-    public void getLocalBiomeSignificance(double divergence, double[] out) {
-        if (divergence == 0) {
-            out[0] = 1;
-            out[1] = 0;
-            out[2] = 0;
-            out[3] = 0;
-            return;
-        }
-        // The first step of calculating divergence is to calculate the deviation from the main biome
-        // This is done to reduce the biome noise to a value between 0 and 1
-        double xDeviation = cacheNoiseX - Math.floor(cacheNoiseX);
-        double zDeviation = cacheNoiseZ - Math.floor(cacheNoiseZ);
-        // The deviation range can then be shortened and capped to be within the divergence range
-        double divergenceInverse = 1 - divergence;
-        xDeviation = Math.max(0, xDeviation - divergenceInverse);
-        zDeviation = Math.max(0, zDeviation - divergenceInverse);
-        // The remaining deviation is then multiplied to counteract lowering of the values caused by prior shifting
-        double deviationMultiplier = 1 / divergence;
-        xDeviation *= deviationMultiplier;
-        zDeviation *= deviationMultiplier;
-        // Calculate proximity values for final calculation steps
-        double xProximity = 1 - xDeviation;
-        double zProximity = 1 - zDeviation;
-        // Four ways normalized symmetric blending in the corner
-        out[0] = xProximity * zProximity;
-        out[1] = xDeviation * zProximity;
-        out[2] = xProximity * zDeviation;
-        out[3] = xDeviation * zDeviation;
-        // Multiply all values if the total significance is not 1
-        double sum = out[0] + out[1] + out[2] + out[3];
-        double correctionFactor = 1;
-        if (sum == 0) {
-            System.out.println("CRITICAL MATH ERROR: TOTAL BIOME SIGNIFICANCE IS 0");
-        } else {
-            correctionFactor /= sum;
-        }
-        out[0] *= correctionFactor;
-        out[1] *= correctionFactor;
-        out[2] *= correctionFactor;
-        out[3] *= correctionFactor;
     }
 
     public int getBiomeCount() {

@@ -16,6 +16,7 @@ import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.noise.NoiseSampl
 import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.noise.NormalizedSampler;
 import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.noise.OctavesSampler;
 import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.noise.ScaledSampler;
+import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.pregen.GeoRegionDistributor;
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
 import lombok.Getter;
 import net.minecraft.block.Block;
@@ -68,11 +69,11 @@ public class ChunkProviderTH implements IChunkProvider, THPlanetGenerator {
      * @param world     The world to bind the chunk generator to
      * @param dimension Galaxia dimension for agnostic block placement
      */
-    public ChunkProviderTH(World world, DimensionTH dimension) {
+    public ChunkProviderTH(World world, DimensionTH dimension, GeoRegionDistributor geoRegionDistributor) {
         this.dimension = dimension;
         this.worldObj = world;
         ModifierHandler modifierHandler = new ModifierHandler(world);
-        this.heightOracle = new HeightOracle(world, dimension, true, modifierHandler);
+        this.heightOracle = new HeightOracle(world, dimension, true, modifierHandler, geoRegionDistributor);
 
         this.rand = new StdLCG(world.getSeed());
         this.crackNoise1 = new NormalizedSampler(new ScaledSampler(new OctavesSampler(rand, 2), 0.05));
