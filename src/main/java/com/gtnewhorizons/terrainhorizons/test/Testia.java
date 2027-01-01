@@ -196,8 +196,8 @@ public class Testia {
                     .addBiomeEntry('F', createGrassyBiome("Testia Forest", 0.5F, 1))
                     .addBiomeEntry('P', createGrassyBiome("Testia Plains", 0.5F, 0.5F))
                     .addBiomeEntry('M', createGrassyBiome("Testia Steppe", 0.5F, 0))
-                    .addBiomeEntry('T', createColdBiome("Testia Taiga", 0, 1))
-                    .addBiomeEntry('U', createColdBiome("Testia Tundra", 0, 0.5F))
+                    .addBiomeEntry('T', createColdBiome("Testia Taiga", 1))
+                    .addBiomeEntry('U', createColdBiome("Testia Tundra", 0.5F))
                     .addBiomeEntry('I', iceDesert))
             // Geologic region distributor
             .geoRegionDistributor(new TestiaGeoRegionDistributor(new GeoRegion[]{
@@ -207,7 +207,7 @@ public class Testia {
             .build(new DimensionTH(2, "Testia", "terrainhorizons.dimension.testia"));
     }
 
-    protected static BiomeGenBase createColdBiome(String name, float temperature, float rainfall) {
+    protected static BiomeGenBase createColdBiome(String name, float rainfall) {
         BlockMeta grass = new BlockMeta(Blocks.grass);
         BlockMeta snow = new BlockMeta(Blocks.snow);
         BlockMeta dirt = new BlockMeta(Blocks.dirt);
@@ -237,7 +237,7 @@ public class Testia {
                 return snow;
             }
             return ice;
-        }, temperature, rainfall);
+        }, (float) 0, rainfall);
     }
 
     protected static BiomeGenBase createGrassyBiome(String name, float temperature, float rainfall) {
@@ -280,6 +280,7 @@ public class Testia {
             .soilBlock(soilBlock)
             .temperature(temperature)
             .rainfall(rainfall)
+            .surfaceThickness(4)
             .build();
     }
 
