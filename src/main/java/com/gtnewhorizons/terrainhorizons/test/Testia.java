@@ -4,6 +4,7 @@ import com.gtnewhorizon.gtnhlib.util.data.BlockMeta;
 import com.gtnewhorizons.terrainhorizons.api.dimension.DimensionTH;
 import com.gtnewhorizons.terrainhorizons.api.dimension.biome.BiomeGenBuilder;
 import com.gtnewhorizons.terrainhorizons.api.dimension.biome.BiomeIdOffsetter;
+import com.gtnewhorizons.terrainhorizons.api.dimension.cave.CaveShapeCracks;
 import com.gtnewhorizons.terrainhorizons.api.dimension.geology.GeoRegionBuilder;
 import com.gtnewhorizons.terrainhorizons.api.dimension.provider.WorldProviderBuilder;
 import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.BasicTerrain;
@@ -199,6 +200,7 @@ public class Testia {
                 })
                 .terrain(terrainConfiguration)
                 .ocean(Blocks.water, Blocks.water, OCEAN_HEIGHT)
+                .caveShape(new CaveShapeCracks(128, -64))
                 .build()
             )
             .build();
