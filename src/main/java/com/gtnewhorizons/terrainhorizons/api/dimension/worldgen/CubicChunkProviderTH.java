@@ -214,10 +214,10 @@ public class CubicChunkProviderTH implements IWorldGenerator, THPlanetGenerator 
 
                 // Prepare cave generation if present
                 if (crustCaves != null) {
-                    if (!crustCaves.needsSetup()) {
+                    if (crustCaves.needsSetup()) {
                         crustCaves.prepareCaveShape(rand);
                     }
-                    if (!crustCaves.needsCaching(cubeX, cubeZ)) {
+                    if (crustCaves.needsCaching(cubeX, cubeZ)) {
                         crustCaves.prepareCaveCache(cubeX, cubeZ);
                     }
                 }
