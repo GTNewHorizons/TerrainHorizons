@@ -1,6 +1,5 @@
 package com.gtnewhorizons.terrainhorizons.api.dimension.biome;
 
-import com.gtnewhorizons.terrainhorizons.api.dimension.geology.GeoRegion;
 import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.StratificationFunction;
 import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.feature.SurfaceFeature;
 import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.feature.UndergroundFeature;
@@ -19,7 +18,6 @@ public class BiomeGenTH extends BiomeGenBase implements BiomeBlockPalette {
     private final List<SurfaceFeature> surfaceFeatures;
     private final List<UndergroundFeature> undergroundFeatures;
     private final int surfaceThickness;
-    private final GeoRegion geoRegion;
 
     /**
      * Creates a biome generator and configures it based on the provided builder
@@ -47,6 +45,5 @@ public class BiomeGenTH extends BiomeGenBase implements BiomeBlockPalette {
         this.flowers = b.flowers;
         this.surfaceFeatures = b.surfaceFeatures;
         this.undergroundFeatures = b.undergroundFeatures;
-        this.geoRegion = b.geoRegion;
     }
 }

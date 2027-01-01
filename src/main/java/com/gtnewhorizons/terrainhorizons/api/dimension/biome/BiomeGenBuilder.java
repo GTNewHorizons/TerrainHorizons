@@ -1,12 +1,8 @@
 package com.gtnewhorizons.terrainhorizons.api.dimension.biome;
 
-import com.gtnewhorizon.gtnhlib.util.data.BlockMeta;
-import com.gtnewhorizon.gtnhlib.util.data.ImmutableBlockMeta;
-import com.gtnewhorizons.terrainhorizons.api.dimension.geology.GeoRegion;
 import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.StratificationFunction;
 import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.feature.SurfaceFeature;
 import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.feature.UndergroundFeature;
-import net.minecraft.init.Blocks;
 import net.minecraft.world.biome.BiomeGenBase;
 
 import java.util.ArrayList;
@@ -19,7 +15,6 @@ public class BiomeGenBuilder {
 
     // Setting basic fields for generation
     private final int id;
-    private final ImmutableBlockMeta stone = new BlockMeta(Blocks.stone, 0);
 
     String name = "unset";
     BiomeGenBase.Height height = new BiomeGenBase.Height(0, 0);
@@ -31,7 +26,6 @@ public class BiomeGenBuilder {
     StratificationFunction soilBlocks;
     int surfaceThickness = 1;
     boolean enableRain = false;
-    GeoRegion geoRegion;
 
     List<BiomeGenBase.FlowerEntry> flowers = List.of();
     List<BiomeGenBase.SpawnListEntry> mobsWater = List.of();
@@ -196,11 +190,6 @@ public class BiomeGenBuilder {
      */
     public BiomeGenBuilder flowers(List<BiomeGenBase.FlowerEntry> list) {
         this.flowers = list;
-        return this;
-    }
-
-    public BiomeGenBuilder geoRegion(GeoRegion geoRegion) {
-        this.geoRegion = geoRegion;
         return this;
     }
 
