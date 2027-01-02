@@ -2,6 +2,7 @@ package com.gtnewhorizons.terrainhorizons.test;
 
 import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.feature.SurfaceFeature;
 import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.feature.VanillaSurfaceFeature;
+import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.feature.VanillaUndergroundFeature;
 import net.minecraft.init.Blocks;
 import net.minecraft.world.biome.BiomeGenBase;
 
@@ -19,9 +20,10 @@ import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.StratificationFu
 import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.TerrainConfiguration;
 import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.modifier.TerrainModifier;
 import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.pregen.TestiaGeoRegionDistributor;
-import net.minecraft.world.gen.feature.WorldGenBigTree;
 import net.minecraft.world.gen.feature.WorldGenForest;
+import net.minecraft.world.gen.feature.WorldGenLakes;
 import net.minecraft.world.gen.feature.WorldGenMegaJungle;
+import net.minecraft.world.gen.feature.WorldGenPumpkin;
 import net.minecraft.world.gen.feature.WorldGenSavannaTree;
 import net.minecraft.world.gen.feature.WorldGenTallGrass;
 
@@ -192,12 +194,12 @@ public class Testia {
             // Biome matrix
             .biomeMatrix(
                 new BiomeMatrixGenerator(new String[] { "JSD", "FPM", "TUI" })
-                    .addBiomeEntry('J', createGrassyBiome("Testia Jungle", 1, 1, new VanillaSurfaceFeature(new WorldGenMegaJungle(false, 4, 24, 3, 3), 8)))
-                    .addBiomeEntry('S', createGrassyBiome("Testia Savanna", 1, 0.5F, new VanillaSurfaceFeature(new WorldGenSavannaTree(false), 4)))
+                    .addBiomeEntry('J', createGrassyBiome("Testia Jungle", 1, 1, new VanillaSurfaceFeature(new WorldGenMegaJungle(false, 4, 24, 3, 3), 4)))
+                    .addBiomeEntry('S', createGrassyBiome("Testia Savanna", 1, 0.5F, new VanillaSurfaceFeature(new WorldGenSavannaTree(false), 3)))
                     .addBiomeEntry('D', desert)
                     .addBiomeEntry('F', createGrassyBiome("Testia Forest", 0.5F, 1, new VanillaSurfaceFeature(new WorldGenForest(false, true), 4)))
-                    .addBiomeEntry('P', createGrassyBiome("Testia Plains", 0.5F, 0.5F, new VanillaSurfaceFeature(new WorldGenTallGrass(Blocks.tallgrass, 1), 8)))
-                    .addBiomeEntry('M', createGrassyBiome("Testia Steppe", 0.5F, 0, new VanillaSurfaceFeature(new WorldGenTallGrass(Blocks.tallgrass, 1), 4)))
+                    .addBiomeEntry('P', createGrassyBiome("Testia Plains", 0.5F, 0.5F, new VanillaSurfaceFeature(new WorldGenTallGrass(Blocks.tallgrass, 1), 2)))
+                    .addBiomeEntry('M', createGrassyBiome("Testia Steppe", 0.5F, 0, new VanillaSurfaceFeature(new WorldGenTallGrass(Blocks.tallgrass, 1), 1)))
                     .addBiomeEntry('T', createColdBiome("Testia Taiga", 1))
                     .addBiomeEntry('U', createColdBiome("Testia Tundra", 0.5F))
                     .addBiomeEntry('I', iceDesert))
@@ -282,6 +284,8 @@ public class Testia {
             .temperature(temperature)
             .rainfall(rainfall)
             .surfaceThickness(4)
+            .surfaceFeature(new VanillaSurfaceFeature(new WorldGenPumpkin(), 32, true))
+            .undergroundFeature(new VanillaUndergroundFeature(new WorldGenLakes(Blocks.water), 8, true))
             .build();
     }
 
@@ -294,6 +298,8 @@ public class Testia {
             .rainfall(rainfall)
             .surfaceThickness(4)
             .surfaceFeature(tree)
+            .surfaceFeature(new VanillaSurfaceFeature(new WorldGenPumpkin(), 32, true))
+            .undergroundFeature(new VanillaUndergroundFeature(new WorldGenLakes(Blocks.water), 8, true))
             .build();
     }
 
