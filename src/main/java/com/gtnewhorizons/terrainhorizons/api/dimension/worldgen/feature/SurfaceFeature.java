@@ -2,7 +2,7 @@ package com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.feature;
 
 import net.minecraft.world.World;
 
-import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.THPlanetGenerator;
+import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.FeatureGenerationHandler;
 
 /// A feature that is generated on the surface of a planet.
 public interface SurfaceFeature {
@@ -13,5 +13,5 @@ public interface SurfaceFeature {
     /// @param generator The generator that is currently generating this world
     /// @param cx The chunk X coordinate
     /// @param cz The chunk Z coordinate
-    void generateSurfaceFeature(World world, THPlanetGenerator generator, int cx, int cz);
+    void generateSurfaceFeature(World world, FeatureGenerationHandler generator, int cx, int cz);
 }

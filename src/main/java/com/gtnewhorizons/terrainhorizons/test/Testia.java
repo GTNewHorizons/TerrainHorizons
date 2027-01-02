@@ -1,5 +1,7 @@
 package com.gtnewhorizons.terrainhorizons.test;
 
+import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.feature.SurfaceFeature;
+import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.feature.VanillaSurfaceFeature;
 import net.minecraft.init.Blocks;
 import net.minecraft.world.biome.BiomeGenBase;
 
@@ -17,6 +19,11 @@ import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.StratificationFu
 import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.TerrainConfiguration;
 import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.modifier.TerrainModifier;
 import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.pregen.TestiaGeoRegionDistributor;
+import net.minecraft.world.gen.feature.WorldGenBigTree;
+import net.minecraft.world.gen.feature.WorldGenForest;
+import net.minecraft.world.gen.feature.WorldGenMegaJungle;
+import net.minecraft.world.gen.feature.WorldGenSavannaTree;
+import net.minecraft.world.gen.feature.WorldGenTallGrass;
 
 public class Testia {
 
@@ -185,12 +192,12 @@ public class Testia {
             // Biome matrix
             .biomeMatrix(
                 new BiomeMatrixGenerator(new String[] { "JSD", "FPM", "TUI" })
-                    .addBiomeEntry('J', createGrassyBiome("Testia Jungle", 1, 1))
-                    .addBiomeEntry('S', createGrassyBiome("Testia Savanna", 1, 0.5F))
+                    .addBiomeEntry('J', createGrassyBiome("Testia Jungle", 1, 1, new VanillaSurfaceFeature(new WorldGenMegaJungle(false, 4, 24, 3, 3), 8)))
+                    .addBiomeEntry('S', createGrassyBiome("Testia Savanna", 1, 0.5F, new VanillaSurfaceFeature(new WorldGenSavannaTree(false), 4)))
                     .addBiomeEntry('D', desert)
-                    .addBiomeEntry('F', createGrassyBiome("Testia Forest", 0.5F, 1))
-                    .addBiomeEntry('P', createGrassyBiome("Testia Plains", 0.5F, 0.5F))
-                    .addBiomeEntry('M', createGrassyBiome("Testia Steppe", 0.5F, 0))
+                    .addBiomeEntry('F', createGrassyBiome("Testia Forest", 0.5F, 1, new VanillaSurfaceFeature(new WorldGenForest(false, true), 4)))
+                    .addBiomeEntry('P', createGrassyBiome("Testia Plains", 0.5F, 0.5F, new VanillaSurfaceFeature(new WorldGenTallGrass(Blocks.tallgrass, 1), 8)))
+                    .addBiomeEntry('M', createGrassyBiome("Testia Steppe", 0.5F, 0, new VanillaSurfaceFeature(new WorldGenTallGrass(Blocks.tallgrass, 1), 4)))
                     .addBiomeEntry('T', createColdBiome("Testia Taiga", 1))
                     .addBiomeEntry('U', createColdBiome("Testia Tundra", 0.5F))
                     .addBiomeEntry('I', iceDesert))
@@ -234,7 +241,7 @@ public class Testia {
         }, (float) 0, rainfall);
     }
 
-    protected static BiomeGenBase createGrassyBiome(String name, float temperature, float rainfall) {
+    protected static BiomeGenBase createGrassyBiome(String name, float temperature, float rainfall, SurfaceFeature tree) {
         BlockMeta grass = new BlockMeta(Blocks.grass);
         BlockMeta snow = new BlockMeta(Blocks.snow);
         BlockMeta dirt = new BlockMeta(Blocks.dirt);
@@ -264,7 +271,7 @@ public class Testia {
                 return snow;
             }
             return ice;
-        }, temperature, rainfall);
+        }, temperature, rainfall, tree);
     }
 
     protected static BiomeGenBase createBiome(String name, StratificationFunction topBlock,
@@ -275,6 +282,18 @@ public class Testia {
             .temperature(temperature)
             .rainfall(rainfall)
             .surfaceThickness(4)
+            .build();
+    }
+
+    protected static BiomeGenBase createBiome(String name, StratificationFunction topBlock,
+        StratificationFunction soilBlock, float temperature, float rainfall, SurfaceFeature tree) {
+        return new BiomeGenBuilder(BiomeIdOffsetter.getBiomeId()).name(name)
+            .topBlock(topBlock)
+            .soilBlock(soilBlock)
+            .temperature(temperature)
+            .rainfall(rainfall)
+            .surfaceThickness(4)
+            .surfaceFeature(tree)
             .build();
     }
 

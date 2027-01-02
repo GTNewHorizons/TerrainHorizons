@@ -5,16 +5,15 @@ import net.minecraft.world.World;
 import net.minecraft.world.chunk.IChunkProvider;
 import net.minecraft.world.gen.ChunkProviderServer;
 
-// TODO: This one might not be needed for the terrain API once a structural cleanup is done
-public interface THPlanetGenerator {
+public interface FeatureGenerationHandler {
 
-    static THPlanetGenerator of(World world) {
+    static FeatureGenerationHandler of(World world) {
         if (world == null) return null;
 
         IChunkProvider cp = world.getChunkProvider();
 
         if (cp instanceof ChunkProviderServer cps) {
-            if (cps.currentChunkProvider instanceof THPlanetGenerator inner) {
+            if (cps.currentChunkProvider instanceof FeatureGenerationHandler inner) {
                 return inner;
             }
         }

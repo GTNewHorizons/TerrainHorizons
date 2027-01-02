@@ -40,7 +40,7 @@ import lombok.Getter;
  * <p>
  * Can be used when Cubic Chunks is absent
  */
-public class ChunkProviderTH implements IChunkProvider, THPlanetGenerator {
+public class ChunkProviderTH implements IChunkProvider, FeatureGenerationHandler {
 
     private static final int CHUNK_WIDTH = 16;
     public static final int HEIGHT_LIMIT = 256;

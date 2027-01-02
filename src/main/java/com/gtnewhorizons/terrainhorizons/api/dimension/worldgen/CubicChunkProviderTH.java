@@ -60,7 +60,7 @@ import lombok.Getter;
  * Generates an upper mantle layer from -1 to -128 and a lower mantle layer from -129 to -256
  */
 @ParametersAreNonnullByDefault
-public class CubicChunkProviderTH implements IWorldGenerator, THPlanetGenerator {
+public class CubicChunkProviderTH implements IWorldGenerator, FeatureGenerationHandler {
 
     private static final int CHUNK_WIDTH = 16;
     private static final int WORLD_HEIGHT_LIMIT = 1024;

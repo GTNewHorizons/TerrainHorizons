@@ -2,7 +2,7 @@ package com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.feature;
 
 import net.minecraft.world.World;
 
-import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.THPlanetGenerator;
+import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.FeatureGenerationHandler;
 
 /// A feature that is generated underground, on planets
 public interface UndergroundFeature {
@@ -14,6 +14,6 @@ public interface UndergroundFeature {
     /// @param cx The chunk X coordinate
     /// @param cy The ebs/cube Y coordinate (1 unit = 16 blocks)
     /// @param cz The chunk Z coordinate
-    void generateUndergroundFeature(World world, THPlanetGenerator generator, int cx, int cy, int cz);
+    void generateUndergroundFeature(World world, FeatureGenerationHandler generator, int cx, int cy, int cz);
 
 }
