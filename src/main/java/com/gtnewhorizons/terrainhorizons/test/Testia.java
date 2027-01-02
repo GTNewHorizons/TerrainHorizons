@@ -20,12 +20,24 @@ import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.StratificationFu
 import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.TerrainConfiguration;
 import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.modifier.TerrainModifier;
 import com.gtnewhorizons.terrainhorizons.api.dimension.worldgen.pregen.TestiaGeoRegionDistributor;
+import net.minecraft.world.gen.feature.WorldGenBigMushroom;
+import net.minecraft.world.gen.feature.WorldGenBigTree;
+import net.minecraft.world.gen.feature.WorldGenDesertWells;
 import net.minecraft.world.gen.feature.WorldGenForest;
+import net.minecraft.world.gen.feature.WorldGenIceSpike;
 import net.minecraft.world.gen.feature.WorldGenLakes;
 import net.minecraft.world.gen.feature.WorldGenMegaJungle;
+import net.minecraft.world.gen.feature.WorldGenMelon;
 import net.minecraft.world.gen.feature.WorldGenPumpkin;
 import net.minecraft.world.gen.feature.WorldGenSavannaTree;
+import net.minecraft.world.gen.feature.WorldGenShrub;
+import net.minecraft.world.gen.feature.WorldGenTaiga1;
+import net.minecraft.world.gen.feature.WorldGenTaiga2;
 import net.minecraft.world.gen.feature.WorldGenTallGrass;
+import net.minecraft.world.gen.feature.WorldGenTrees;
+
+import java.util.LinkedList;
+import java.util.List;
 
 public class Testia {
 
@@ -167,13 +179,17 @@ public class Testia {
                 return cobblestone;
             }
             return stone;
-        }, 1, 0);
+        }, 1, 0, new LinkedList<>() {
+            {
+                add(new VanillaSurfaceFeature(new WorldGenDesertWells(), 32, true));
+            }
+        });
         BiomeGenBase iceDesert = createBiome("Testia Ice Desert", height -> {
             if (height < 0) {
                 return gravel;
             } else if (height < 4) {
                 return sand;
-            } else if (height < 128) {
+            } else if (height < 64) {
                 return snow;
             }
             return ice;
@@ -186,7 +202,60 @@ public class Testia {
                 return snow;
             }
             return ice;
-        }, 0, 0);
+        }, 0, 0, new LinkedList<>() {
+            {
+                add(new VanillaSurfaceFeature(new WorldGenIceSpike(), 32, true));
+            }
+        });
+        BiomeGenBase jungle = createGrassyBiome("Testia Jungle", 1, 1, new LinkedList<>() {
+            {
+                add(new VanillaSurfaceFeature(new WorldGenMegaJungle(false, 4, 24, 3, 3), 3));
+                add(new VanillaSurfaceFeature(new WorldGenTrees(false, 6, 3, 3, true),4, true));
+                add(new VanillaSurfaceFeature(new WorldGenShrub(0, 0), 1));
+                add(new VanillaSurfaceFeature(new WorldGenMelon(), 8, true));
+                add(new VanillaSurfaceFeature(new WorldGenTallGrass(Blocks.tallgrass, 2), 2, true));
+            }
+        });
+        BiomeGenBase savanna = createGrassyBiome("Testia Savanna", 1, 0.5F, new LinkedList<>() {
+            {
+                add(new VanillaSurfaceFeature(new WorldGenSavannaTree(false), 3));
+                add(new VanillaSurfaceFeature(new WorldGenTallGrass(Blocks.tallgrass, 1), 3, true));
+            }
+        });
+        BiomeGenBase forest = createGrassyBiome("Testia Forest", 0.5F, 1, new LinkedList<>() {
+            {
+                add(new VanillaSurfaceFeature(new WorldGenTrees(false, 4, 0, 0, false), 2));
+                add(new VanillaSurfaceFeature(new WorldGenBigTree(false), 2, true));
+                add(new VanillaSurfaceFeature(new WorldGenForest(false, true), 8, true));
+            }
+        });
+        BiomeGenBase plains = createGrassyBiome("Testia Plains", 0.5F, 0.5F, new LinkedList<>() {
+            {
+                add(new VanillaSurfaceFeature(new WorldGenTrees(false, 4, 0, 0, false), 16, true));
+                add(new VanillaSurfaceFeature(new WorldGenTallGrass(Blocks.tallgrass, 1), 2));
+                add(new VanillaSurfaceFeature(new WorldGenTallGrass(Blocks.red_flower, 0), 4, true));
+                add(new VanillaSurfaceFeature(new WorldGenTallGrass(Blocks.yellow_flower, 0), 4, true));
+            }
+        });
+        BiomeGenBase steppe = createGrassyBiome("Testia Steppe", 0.5F, 0, new LinkedList<>() {
+            {
+                add(new VanillaSurfaceFeature(new WorldGenTallGrass(Blocks.tallgrass, 1), 1));
+                add(new VanillaSurfaceFeature(new WorldGenBigMushroom(), 8, true));
+            }
+        });
+        BiomeGenBase taiga = createColdBiome("Testia Taiga", 1, new LinkedList<>() {
+            {
+                add(new VanillaSurfaceFeature(new WorldGenTaiga1(), 2));
+                add(new VanillaSurfaceFeature(new WorldGenTaiga2(false), 2));
+                add(new VanillaSurfaceFeature(new WorldGenTallGrass(Blocks.tallgrass, 2), 2, true));
+            }
+        });
+        BiomeGenBase tundra = createColdBiome("Testia Tundra", 0.5F, new LinkedList<>() {
+            {
+                add(new VanillaSurfaceFeature(new WorldGenTaiga1(), 32, true));
+                add(new VanillaSurfaceFeature(new WorldGenTaiga2(false), 32, true));
+            }
+        });
         builder.sky(true)
             .fog(0.4, 0.4, 0.4)
             .skyColor(0.3, 0.5, 0.5f)
@@ -194,14 +263,14 @@ public class Testia {
             // Biome matrix
             .biomeMatrix(
                 new BiomeMatrixGenerator(new String[] { "JSD", "FPM", "TUI" })
-                    .addBiomeEntry('J', createGrassyBiome("Testia Jungle", 1, 1, new VanillaSurfaceFeature(new WorldGenMegaJungle(false, 4, 24, 3, 3), 4)))
-                    .addBiomeEntry('S', createGrassyBiome("Testia Savanna", 1, 0.5F, new VanillaSurfaceFeature(new WorldGenSavannaTree(false), 3)))
+                    .addBiomeEntry('J', jungle)
+                    .addBiomeEntry('S', savanna)
                     .addBiomeEntry('D', desert)
-                    .addBiomeEntry('F', createGrassyBiome("Testia Forest", 0.5F, 1, new VanillaSurfaceFeature(new WorldGenForest(false, true), 4)))
-                    .addBiomeEntry('P', createGrassyBiome("Testia Plains", 0.5F, 0.5F, new VanillaSurfaceFeature(new WorldGenTallGrass(Blocks.tallgrass, 1), 2)))
-                    .addBiomeEntry('M', createGrassyBiome("Testia Steppe", 0.5F, 0, new VanillaSurfaceFeature(new WorldGenTallGrass(Blocks.tallgrass, 1), 1)))
-                    .addBiomeEntry('T', createColdBiome("Testia Taiga", 1))
-                    .addBiomeEntry('U', createColdBiome("Testia Tundra", 0.5F))
+                    .addBiomeEntry('F', forest)
+                    .addBiomeEntry('P', plains)
+                    .addBiomeEntry('M', steppe)
+                    .addBiomeEntry('T', taiga)
+                    .addBiomeEntry('U', tundra)
                     .addBiomeEntry('I', iceDesert))
             // Geologic region distributor
             .geoRegionDistributor(
@@ -210,7 +279,7 @@ public class Testia {
             .build(new DimensionTH(2, "Testia", "terrainhorizons.dimension.testia"));
     }
 
-    protected static BiomeGenBase createColdBiome(String name, float rainfall) {
+    protected static BiomeGenBase createColdBiome(String name, float rainfall, List<SurfaceFeature> surfaceFeatureList) {
         BlockMeta grass = new BlockMeta(Blocks.grass);
         BlockMeta snow = new BlockMeta(Blocks.snow);
         BlockMeta dirt = new BlockMeta(Blocks.dirt);
@@ -240,10 +309,10 @@ public class Testia {
                 return snow;
             }
             return ice;
-        }, (float) 0, rainfall);
+        }, (float) 0, rainfall, surfaceFeatureList);
     }
 
-    protected static BiomeGenBase createGrassyBiome(String name, float temperature, float rainfall, SurfaceFeature tree) {
+    protected static BiomeGenBase createGrassyBiome(String name, float temperature, float rainfall, List<SurfaceFeature> surfaceFeatureList) {
         BlockMeta grass = new BlockMeta(Blocks.grass);
         BlockMeta snow = new BlockMeta(Blocks.snow);
         BlockMeta dirt = new BlockMeta(Blocks.dirt);
@@ -251,6 +320,7 @@ public class Testia {
         BlockMeta gravel = new BlockMeta(Blocks.gravel);
         BlockMeta sand = new BlockMeta(Blocks.sand);
         BlockMeta sandstone = new BlockMeta(Blocks.sandstone);
+        surfaceFeatureList.add(new VanillaSurfaceFeature(new WorldGenPumpkin(), 32, true));
         return createBiome(name, height -> {
             if (height < 0) {
                 return gravel;
@@ -273,32 +343,18 @@ public class Testia {
                 return snow;
             }
             return ice;
-        }, temperature, rainfall, tree);
+        }, temperature, rainfall, surfaceFeatureList);
     }
 
     protected static BiomeGenBase createBiome(String name, StratificationFunction topBlock,
-        StratificationFunction soilBlock, float temperature, float rainfall) {
+        StratificationFunction soilBlock, float temperature, float rainfall, List<SurfaceFeature> surfaceFeatureList) {
         return new BiomeGenBuilder(BiomeIdOffsetter.getBiomeId()).name(name)
             .topBlock(topBlock)
             .soilBlock(soilBlock)
             .temperature(temperature)
             .rainfall(rainfall)
             .surfaceThickness(4)
-            .surfaceFeature(new VanillaSurfaceFeature(new WorldGenPumpkin(), 32, true))
-            .undergroundFeature(new VanillaUndergroundFeature(new WorldGenLakes(Blocks.water), 8, true))
-            .build();
-    }
-
-    protected static BiomeGenBase createBiome(String name, StratificationFunction topBlock,
-        StratificationFunction soilBlock, float temperature, float rainfall, SurfaceFeature tree) {
-        return new BiomeGenBuilder(BiomeIdOffsetter.getBiomeId()).name(name)
-            .topBlock(topBlock)
-            .soilBlock(soilBlock)
-            .temperature(temperature)
-            .rainfall(rainfall)
-            .surfaceThickness(4)
-            .surfaceFeature(tree)
-            .surfaceFeature(new VanillaSurfaceFeature(new WorldGenPumpkin(), 32, true))
+            .surfaceFeatures(surfaceFeatureList)
             .undergroundFeature(new VanillaUndergroundFeature(new WorldGenLakes(Blocks.water), 8, true))
             .build();
     }

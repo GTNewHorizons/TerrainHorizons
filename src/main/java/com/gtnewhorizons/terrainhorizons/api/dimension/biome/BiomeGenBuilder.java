@@ -115,8 +115,18 @@ public class BiomeGenBuilder {
         return this;
     }
 
+    public BiomeGenBuilder surfaceFeatures(List<SurfaceFeature> surfaceFeatureList) {
+        surfaceFeatures.addAll(surfaceFeatureList);
+        return this;
+    }
+
     public BiomeGenBuilder undergroundFeature(UndergroundFeature feature) {
         undergroundFeatures.add(feature);
+        return this;
+    }
+
+    public BiomeGenBuilder undergroundFeatures(List<UndergroundFeature> undergroundFeatureList) {
+        undergroundFeatures.addAll(undergroundFeatureList);
         return this;
     }
 
